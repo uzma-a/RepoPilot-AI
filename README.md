@@ -1,6 +1,6 @@
 # RepoPilot AI
 
-Evidence-grounded code intelligence. Status: repository ingestion works; symbols are parsed; dense search works; no answers yet.
+Evidence-grounded code intelligence. Status: repository ingestion works; symbols are parsed; dense and BM25 search work; no answers yet.
 
 ## Run
     cp .env.example .env    # set POSTGRES_PASSWORD

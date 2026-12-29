@@ -9,6 +9,6 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 COPY . .
 RUN useradd --system app && mkdir /models && chown app /models
-ENV HF_HOME=/models
+ENV HF_HOME=/models HF_HUB_DOWNLOAD_TIMEOUT=60
 USER app
 CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]

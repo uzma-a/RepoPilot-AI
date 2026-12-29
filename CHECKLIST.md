@@ -7,4 +7,5 @@
 - [x] Phase 2: URL validation, safe clone, filtering, job worker
 - [x] Phase 2: Python and JS/TS parsers, symbol search
 - [x] Phase 3: AST and fixed chunking, dense indexing and search (real model not yet verified)
+- [x] Phase 4: BM25 search; model loads offline, job stages, clear error without an index
 - [ ] First 15 gold questions

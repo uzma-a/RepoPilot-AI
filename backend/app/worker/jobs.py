@@ -33,6 +33,14 @@ def claim(db: Session) -> int | None:
     return job.id
 
 
+def set_stage(job_id: int, stage: str, progress: int) -> None:
+    """Own transaction, so progress is visible while indexing is still uncommitted."""
+    with Session(get_engine()) as db:
+        job = db.get(IndexingJob, job_id)
+        job.stage, job.progress, job.locked_at = stage, progress, func.now()
+        db.commit()
+
+
 def process(db: Session, job: IndexingJob) -> None:
     repo = db.get(Repository, job.repository_id)
     repo.default_branch = git.fetch_meta(repo.owner, repo.name)["default_branch"]
@@ -42,6 +50,7 @@ def process(db: Session, job: IndexingJob) -> None:
         snapshot = db.scalar(select(Snapshot).filter_by(
             repository_id=repo.id, commit_sha=sha, pipeline_version=PIPELINE_VERSION))
         if not snapshot:
+            set_stage(job.id, "parsing", 25)
             files, stats = filters.collect_files(root)
             snapshot = Snapshot(repository_id=repo.id, commit_sha=sha, stats=stats,
                                 pipeline_version=PIPELINE_VERSION, status="ingested")
@@ -57,6 +66,7 @@ def process(db: Session, job: IndexingJob) -> None:
                 db.add_all(CodeSymbol(file_id=row.id, **vars(s)) for s in symbols)
                 count, errors = count + len(symbols), errors + had_errors
                 chunks += [(row.id, c) for c in chunk_file(row.path, row.content, symbols)]
+            set_stage(job.id, "embedding", 50)
             reused = index_chunks(db, snapshot.id, chunks)
             snapshot.stats = {**stats, "symbols": count, "files_with_syntax_errors": errors,
                               "chunks": len(chunks), "vectors_reused": reused}
