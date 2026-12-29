@@ -60,3 +60,15 @@ class IndexingJob(Base):
     error: Mapped[str | None] = mapped_column(Text)
     locked_at: Mapped[datetime | None]
     created_at: Mapped[datetime] = mapped_column(server_default=func.now())
+
+
+class SourceFile(Base):
+    __tablename__ = "files"
+    __table_args__ = (UniqueConstraint("snapshot_id", "path"),)
+    id: Mapped[int] = mapped_column(primary_key=True)
+    snapshot_id: Mapped[int] = mapped_column(ForeignKey("snapshots.id", ondelete="CASCADE"))
+    path: Mapped[str] = mapped_column(Text)
+    language: Mapped[str] = mapped_column(String(20))
+    content_hash: Mapped[str] = mapped_column(String(64))
+    size: Mapped[int]
+    content: Mapped[str] = mapped_column(Text)

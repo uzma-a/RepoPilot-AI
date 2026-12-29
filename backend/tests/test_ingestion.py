@@ -1,0 +1,83 @@
+import pytest
+from alembic import command
+from alembic.config import Config
+from fastapi.testclient import TestClient
+from sqlalchemy import text
+
+from app.db.session import get_engine
+from app.ingestion import filters, git
+from app.ingestion.urls import IngestError, parse_repo_url
+from app.main import app
+from app.worker import jobs
+
+client = TestClient(app)
+
+
+@pytest.fixture
+def db():
+    command.upgrade(Config("alembic.ini"), "head")
+    with get_engine().begin() as c:
+        c.execute(text("TRUNCATE repositories, users RESTART IDENTITY CASCADE"))
+
+
+def make_repo(root):
+    root.mkdir()
+    (root / "app.py").write_text("def f(): pass\n")
+    (root / ".env").write_text("PASSWORD=x\n")
+    (root / "leak.py").write_text("KEY='AKIA" + "A" * 16 + "'\n")
+    (root / "bin.py").write_bytes(b"\x00\x01")
+    (root / "node_modules").mkdir()
+    (root / "node_modules" / "a.js").write_text("1")
+    (root / "link.py").symlink_to("/etc/passwd")
+    git.run_git("init", "-q", cwd=root)
+    git.run_git("add", "-Af", cwd=root)
+
+
+def test_filtering(tmp_path):
+    make_repo(tmp_path / "r")
+    files, stats = filters.collect_files(tmp_path / "r")
+    assert [f["path"] for f in files] == ["app.py"]
+    assert stats["skipped"] == {"secret": 2, "binary": 1, "vendored": 1, "link": 1}
+
+
+@pytest.mark.parametrize("url", [
+    "http://github.com/a/b", "https://github.com.evil.com/a/b", "https://user@github.com/a/b",
+    "https://github.com/a/..", "https://github.com/a/b/tree/main", "file:///etc", "--upload-pack=x"])
+def test_bad_urls(url):
+    with pytest.raises(IngestError):
+        parse_repo_url(url)
+
+
+def fake_clone(owner, name, dest):
+    make_repo(dest)
+    return "a" * 40
+
+
+def add():
+    return client.post("/api/v1/repositories", json={"url": "https://github.com/O/R.git"}).json()
+
+
+def test_job_flow_and_duplicates(db, monkeypatch):
+    monkeypatch.setattr(git, "fetch_meta", lambda *a: {"default_branch": "main"})
+    monkeypatch.setattr(git, "clone", fake_clone)
+    first = add()
+    assert add()["job_id"] == first["job_id"]  # already queued
+    assert jobs.run_once() and not jobs.run_once()
+    done = client.get(f"/api/v1/jobs/{first['job_id']}").json()
+    assert done["status"] == "done"
+    second = add()  # same commit again
+    jobs.run_once()
+    assert client.get(f"/api/v1/jobs/{second['job_id']}").json()["snapshot_id"] == done["snapshot_id"]
+
+
+def test_retries_then_fails(db, monkeypatch):
+    def boom(*a):
+        raise RuntimeError("secret internal detail")
+    monkeypatch.setattr(git, "fetch_meta", boom)
+    monkeypatch.setattr(jobs.time, "sleep", lambda s: None)
+    job = add()
+    for _ in range(jobs.MAX_ATTEMPTS):
+        assert jobs.run_once()
+    got = client.get(f"/api/v1/jobs/{job['job_id']}").json()
+    assert got["status"] == "failed" and "secret" not in got["error"]
+    assert client.post(f"/api/v1/jobs/{job['job_id']}/retry").json()["status"] == "queued"

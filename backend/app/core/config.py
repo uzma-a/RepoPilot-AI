@@ -10,6 +10,8 @@ class Settings(BaseSettings):
     llm_provider: str = "gemini"
     llm_model: str = "gemini-3.8-flash"
     gemini_api_key: str = ""
+    github_token: str = ""
+    max_repo_kb: int = 200_000
 
 
 @lru_cache

@@ -29,6 +29,12 @@ services:
     depends_on:
       migrate: {condition: service_completed_successfully}
       qdrant: {condition: service_started}
+  worker:
+    <<: *backend
+    command: python -m app.worker.jobs
+    restart: unless-stopped
+    depends_on:
+      migrate: {condition: service_completed_successfully}
   web:
     build:
       context: ./frontend

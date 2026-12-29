@@ -1,11 +1,18 @@
 # RepoPilot AI
 
-Evidence-grounded code intelligence. Status: Phase 1 (skeleton) only; no indexing or retrieval yet.
+Evidence-grounded code intelligence. Status: repository ingestion works; no parsing or retrieval yet.
 
 ## Run
     cp .env.example .env    # set POSTGRES_PASSWORD
     docker compose up --build
 Open http://localhost:3000. Health: http://localhost:8000/api/v1/health
+
+## Index a repository
+    curl -X POST localhost:8000/api/v1/repositories -H "Content-Type: application/json" \
+      -d '{"url":"https://github.com/fastapi/full-stack-fastapi-template"}'
+    curl localhost:8000/api/v1/jobs/1
+
+There is no sign-in or rate limit yet, so do not expose port 8000 or 3000.
 
 ## Test
 Needs a disposable PostgreSQL database: **the migration test drops all tables**.
