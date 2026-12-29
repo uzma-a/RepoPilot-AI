@@ -72,6 +72,11 @@ def test_job_flow_and_duplicates(db, monkeypatch):
     assert [h["path"] for h in hits] == ["app.py"]
     assert client.post(url, json={"query": "zebra", "mode": "bm25"}).json() == []
     assert client.post("/api/v1/repositories/999/search", json={"query": "def f"}).status_code == 409
+    from app.retrieval import rerank
+    monkeypatch.setattr(rerank, "score", lambda q, passages: [1.0] * len(passages))
+    for body in ({"mode": "hybrid"}, {"mode": "hybrid", "rerank": True}, {"mode": "dense"}):
+        got = client.post(url, json={"query": "def f", **body}).json()
+        assert [h["path"] for h in got] == ["app.py"]
     second = add()  # same commit again
     jobs.run_once()
     assert client.get(f"/api/v1/jobs/{second['job_id']}").json()["snapshot_id"] == done["snapshot_id"]

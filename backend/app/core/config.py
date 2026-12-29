@@ -13,6 +13,7 @@ class Settings(BaseSettings):
     github_token: str = ""
     embedding_model: str = "BAAI/bge-small-en-v1.5"
     embed_threads: int = 4
+    rerank_model: str = "cross-encoder/ms-marco-MiniLM-L-6-v2"
     max_repo_kb: int = 200_000
 
 

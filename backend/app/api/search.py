@@ -6,7 +6,8 @@ from sqlalchemy.orm import Session
 from app.db.models import CodeChunk, Snapshot, SourceFile
 from app.db.session import get_engine
 from app.indexing import embedder, vectors
-from app.retrieval import bm25
+from app.retrieval import bm25, rerank
+from app.retrieval.fusion import rrf
 
 router = APIRouter()
 
@@ -14,7 +15,8 @@ router = APIRouter()
 class Query(BaseModel):
     query: str = Field(min_length=3, max_length=1000)
     scheme: Literal["ast", "fixed"] = "ast"
-    mode: Literal["dense", "bm25"] = "dense"
+    mode: Literal["dense", "bm25", "hybrid"] = "hybrid"
+    rerank: bool = False
     limit: int = Field(5, ge=1, le=20)
 
 
@@ -29,7 +31,7 @@ class Hit(BaseModel):
 
 @router.post("/repositories/{repository_id}/search", response_model=list[Hit])
 def search(repository_id: int, body: Query) -> list[Hit]:
-    """Dense or BM25 retrieval. Fusion comes next."""
+    """Dense, BM25 or RRF hybrid retrieval, with optional reranking."""
     with Session(get_engine()) as db:
         # Latest snapshot that has chunks: older ones stay searchable while a new one builds
         snapshot = db.scalar(select(Snapshot.id).join(SourceFile, SourceFile.snapshot_id == Snapshot.id)
@@ -38,18 +40,35 @@ def search(repository_id: int, body: Query) -> list[Hit]:
                              .order_by(Snapshot.id.desc()).limit(1))
         if snapshot is None:
             raise HTTPException(409, "No search index yet. Wait for the indexing job to finish")
-        if body.mode == "bm25":
-            hits = bm25.search(body.query, snapshot, body.scheme, body.limit)
-        else:
+        # Fusion and reranking need more candidates than are finally returned
+        pool = 30 if body.mode == "hybrid" or body.rerank else body.limit
+
+        def dense() -> list[tuple[int, float]]:
             vector = embedder.embed([embedder.QUERY_PREFIX + body.query])[0]
-            hits = vectors.search(vector, snapshot, body.scheme, body.limit)
+            return vectors.search(vector, snapshot, body.scheme, pool)
+
+        def lexical() -> list[tuple[int, float]]:
+            return bm25.search(body.query, snapshot, body.scheme, pool)
+
+        if body.mode == "hybrid":
+            hits = rrf([[i for i, _ in dense()], [i for i, _ in lexical()]])[:pool]
+        else:
+            hits = dense() if body.mode == "dense" else lexical()
         rows = {c.id: (c, f) for c, f in db.execute(select(CodeChunk, SourceFile).join(
             SourceFile, SourceFile.id == CodeChunk.file_id).where(CodeChunk.id.in_([i for i, _ in hits])))}
         result = []
-        for chunk_id, score in hits:
-            if chunk_id in rows:
-                c, f = rows[chunk_id]
-                text = "\n".join(f.content.split("\n")[c.start_line - 1:c.end_line])
-                result.append(Hit(path=f.path, start_line=c.start_line, end_line=c.end_line,
-                                  symbol=c.symbol, score=score, snippet=text[:400]))
+        hits = [(i, s) for i, s in hits if i in rows]
+        if body.rerank and hits:
+            passages = []
+            for i, _ in hits:
+                c, f = rows[i]
+                body_text = "\n".join(f.content.split("\n")[c.start_line - 1:c.end_line])
+                passages.append(f"{f.path} {c.symbol}\n{body_text}" if c.scheme == "ast" else body_text)
+            scores = rerank.score(body.query, passages)
+            hits = sorted(zip([i for i, _ in hits], scores), key=lambda x: -x[1])
+        for chunk_id, score in hits[:body.limit]:
+            c, f = rows[chunk_id]
+            text = "\n".join(f.content.split("\n")[c.start_line - 1:c.end_line])
+            result.append(Hit(path=f.path, start_line=c.start_line, end_line=c.end_line,
+                              symbol=c.symbol, score=score, snippet=text[:400]))
         return result
