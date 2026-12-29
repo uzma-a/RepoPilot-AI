@@ -6,6 +6,9 @@ from app.core.config import get_settings
 
 logging.basicConfig(level=get_settings().log_level,
                     format="%(asctime)s %(levelname)s %(name)s %(message)s")
+from app.api.search import router as search
+
 app = FastAPI(title="RepoPilot AI")
 app.include_router(router, prefix="/api/v1")
 app.include_router(repositories, prefix="/api/v1")
+app.include_router(search, prefix="/api/v1")

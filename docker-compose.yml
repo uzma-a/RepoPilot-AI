@@ -1,6 +1,7 @@
 x-backend: &backend
   build: ./backend
   env_file: .env
+  volumes: [models:/models]
   environment:
     DATABASE_URL: postgresql+psycopg://repopilot:${POSTGRES_PASSWORD:?set in .env}@db:5432/repopilot
     QDRANT_URL: http://qdrant:6333
@@ -41,4 +42,4 @@ services:
       args: {BACKEND_URL: "http://api:8000"}
     ports: ["127.0.0.1:3000:3000"]
     depends_on: [api]
-volumes: {pgdata: {}, qdrant: {}}
+volumes: {pgdata: {}, qdrant: {}, models: {}}

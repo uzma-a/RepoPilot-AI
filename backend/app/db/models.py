@@ -85,3 +85,14 @@ class CodeSymbol(Base):
     signature: Mapped[str] = mapped_column(Text)
     start_line: Mapped[int]
     end_line: Mapped[int]
+
+
+class CodeChunk(Base):
+    __tablename__ = "chunks"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    file_id: Mapped[int] = mapped_column(ForeignKey("files.id", ondelete="CASCADE"), index=True)
+    scheme: Mapped[str] = mapped_column(String(10))
+    start_line: Mapped[int]
+    end_line: Mapped[int]
+    symbol: Mapped[str] = mapped_column(Text)
+    content_hash: Mapped[str] = mapped_column(String(64), index=True)
