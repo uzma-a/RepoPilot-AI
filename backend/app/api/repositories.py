@@ -3,7 +3,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy import select
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session
-from app.db.models import IndexingJob, Repository
+from app.db.models import CodeSymbol, IndexingJob, Repository, Snapshot, SourceFile
 from app.db.session import get_engine
 from app.ingestion.urls import IngestError, parse_repo_url
 
@@ -68,3 +68,27 @@ def retry_job(job_id: int) -> JobOut:
         job.status, job.attempts, job.error, job.progress = "queued", 0, None, 0
         db.commit()
         return out(job)
+
+
+class SymbolOut(BaseModel):
+    path: str
+    kind: str
+    qualified_name: str
+    signature: str
+    start_line: int
+    end_line: int
+
+
+@router.get("/repositories/{repository_id}/symbols", response_model=list[SymbolOut])
+def search_symbols(repository_id: int, q: str = "") -> list[SymbolOut]:
+    with Session(get_engine()) as db:
+        latest = db.scalar(select(Snapshot.id).filter_by(repository_id=repository_id)
+                           .order_by(Snapshot.id.desc()).limit(1))
+        if latest is None:
+            raise HTTPException(404, "Repository has not been indexed")
+        rows = db.execute(select(SourceFile.path, CodeSymbol).join(CodeSymbol, CodeSymbol.file_id == SourceFile.id)
+                          .where(SourceFile.snapshot_id == latest,
+                                 CodeSymbol.qualified_name.icontains(q, autoescape=True))
+                          .order_by(SourceFile.path, CodeSymbol.start_line).limit(100))
+        return [SymbolOut(path=path, kind=s.kind, qualified_name=s.qualified_name, signature=s.signature,
+                          start_line=s.start_line, end_line=s.end_line) for path, s in rows]

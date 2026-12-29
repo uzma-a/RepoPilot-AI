@@ -5,4 +5,5 @@
 - [x] `docker compose up` starts the Phase 1 services
 - [ ] CI green on GitHub (not yet run)
 - [x] Phase 2: URL validation, safe clone, filtering, job worker
-- [ ] Phase 2: Python and TypeScript parsers, first gold questions
+- [x] Phase 2: Python and JS/TS parsers, symbol search
+- [ ] First 15 gold questions

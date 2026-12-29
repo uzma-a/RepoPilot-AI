@@ -5,13 +5,14 @@ from datetime import timedelta
 from pathlib import Path
 from sqlalchemy import func, or_, and_, select
 from sqlalchemy.orm import Session
-from app.db.models import IndexingJob, Repository, Snapshot, SourceFile
+from app.db.models import CodeSymbol, IndexingJob, Repository, Snapshot, SourceFile
 from app.db.session import get_engine
 from app.ingestion import filters, git
 from app.ingestion.urls import IngestError
+from app.parsers.extract import parse
 
 log = logging.getLogger(__name__)
-PIPELINE_VERSION, MAX_ATTEMPTS = "1", 3
+PIPELINE_VERSION, MAX_ATTEMPTS = "2", 3
 
 
 def claim(db: Session) -> int | None:
@@ -44,7 +45,15 @@ def process(db: Session, job: IndexingJob) -> None:
                                 pipeline_version=PIPELINE_VERSION, status="ingested")
             db.add(snapshot)
             db.flush()
-            db.add_all(SourceFile(snapshot_id=snapshot.id, **f) for f in files)
+            count = errors = 0
+            for f in files:
+                symbols, _, had_errors = parse(f["path"], f["content"])
+                row = SourceFile(snapshot_id=snapshot.id, parse_status="partial" if had_errors else "ok", **f)
+                db.add(row)
+                db.flush()
+                db.add_all(CodeSymbol(file_id=row.id, **vars(s)) for s in symbols)
+                count, errors = count + len(symbols), errors + had_errors
+            snapshot.stats = {**stats, "symbols": count, "files_with_syntax_errors": errors}
     job.snapshot_id, job.status, job.stage, job.progress = snapshot.id, "done", "ingested", 100
     db.commit()
 

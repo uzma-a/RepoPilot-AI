@@ -65,6 +65,8 @@ def test_job_flow_and_duplicates(db, monkeypatch):
     assert jobs.run_once() and not jobs.run_once()
     done = client.get(f"/api/v1/jobs/{first['job_id']}").json()
     assert done["status"] == "done"
+    found = client.get(f"/api/v1/repositories/{first['repository_id']}/symbols?q=f").json()
+    assert [(s["path"], s["qualified_name"]) for s in found] == [("app.py", "f")]
     second = add()  # same commit again
     jobs.run_once()
     assert client.get(f"/api/v1/jobs/{second['job_id']}").json()["snapshot_id"] == done["snapshot_id"]

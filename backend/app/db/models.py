@@ -72,3 +72,16 @@ class SourceFile(Base):
     content_hash: Mapped[str] = mapped_column(String(64))
     size: Mapped[int]
     content: Mapped[str] = mapped_column(Text)
+    parse_status: Mapped[str] = mapped_column(String(20), default="ok")
+
+
+class CodeSymbol(Base):
+    __tablename__ = "symbols"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    file_id: Mapped[int] = mapped_column(ForeignKey("files.id", ondelete="CASCADE"), index=True)
+    kind: Mapped[str] = mapped_column(String(20))
+    name: Mapped[str] = mapped_column(String(200))
+    qualified_name: Mapped[str] = mapped_column(Text)
+    signature: Mapped[str] = mapped_column(Text)
+    start_line: Mapped[int]
+    end_line: Mapped[int]
