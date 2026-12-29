@@ -1,0 +1,38 @@
+x-backend: &backend
+  build: ./backend
+  env_file: .env
+  environment:
+    DATABASE_URL: postgresql+psycopg://repopilot:${POSTGRES_PASSWORD:?set in .env}@db:5432/repopilot
+    QDRANT_URL: http://qdrant:6333
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: repopilot
+      POSTGRES_DB: repopilot
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set in .env}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "repopilot"]
+      interval: 5s
+      retries: 10
+  qdrant:
+    image: qdrant/qdrant:v1.15.5
+    volumes: [qdrant:/qdrant/storage]
+  migrate:
+    <<: *backend
+    command: alembic upgrade head
+    depends_on: {db: {condition: service_healthy}}
+  api:
+    <<: *backend
+    ports: ["127.0.0.1:8000:8000"]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+      qdrant: {condition: service_started}
+  web:
+    build:
+      context: ./frontend
+      args: {BACKEND_URL: "http://api:8000"}
+    ports: ["127.0.0.1:3000:3000"]
+    depends_on: [api]
+volumes: {pgdata: {}, qdrant: {}}
