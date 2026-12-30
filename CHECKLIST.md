@@ -11,4 +11,5 @@
 - [x] Phase 5: RRF hybrid search, optional reranker (quality not yet measured)
 - [x] Metrics code and evaluation runner
 - [x] Verify 15 gold questions
+- [x] Phase 6: import, call and Depends graph (routes and frontend links pending)
 - [x] Cited answers with abstention (answer quality not yet measured)

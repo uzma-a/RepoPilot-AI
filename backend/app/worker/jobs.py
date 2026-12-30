@@ -5,8 +5,9 @@ from datetime import timedelta
 from pathlib import Path
 from sqlalchemy import func, or_, and_, select
 from sqlalchemy.orm import Session
-from app.db.models import CodeSymbol, IndexingJob, Repository, Snapshot, SourceFile
+from app.db.models import CodeEdge, CodeSymbol, IndexingJob, Repository, Snapshot, SourceFile
 from app.db.session import get_engine
+from app.graph.resolve import build
 from app.indexing.chunking import chunk_file
 from app.indexing.index import index_chunks
 from app.ingestion import filters, git
@@ -14,7 +15,7 @@ from app.ingestion.urls import IngestError
 from app.parsers.extract import parse
 
 log = logging.getLogger(__name__)
-PIPELINE_VERSION, MAX_ATTEMPTS = "3", 3
+PIPELINE_VERSION, MAX_ATTEMPTS = "4", 3
 
 
 def claim(db: Session) -> int | None:
@@ -58,18 +59,23 @@ def process(db: Session, job: IndexingJob) -> None:
             db.flush()
             count = errors = 0
             chunks = []
+            parsed = {}
             for f in files:
-                symbols, _, had_errors = parse(f["path"], f["content"])
+                symbols, refs, had_errors = parse(f["path"], f["content"])
+                parsed[f["path"]] = (symbols, refs)
                 row = SourceFile(snapshot_id=snapshot.id, parse_status="partial" if had_errors else "ok", **f)
                 db.add(row)
                 db.flush()
                 db.add_all(CodeSymbol(file_id=row.id, **vars(s)) for s in symbols)
                 count, errors = count + len(symbols), errors + had_errors
                 chunks += [(row.id, c) for c in chunk_file(row.path, row.content, symbols)]
+            edges = build(parsed)
+            db.add_all(CodeEdge(snapshot_id=snapshot.id, **vars(e)) for e in edges)
             set_stage(job.id, "embedding", 50)
             reused = index_chunks(db, snapshot.id, chunks)
             snapshot.stats = {**stats, "symbols": count, "files_with_syntax_errors": errors,
-                              "chunks": len(chunks), "vectors_reused": reused}
+                              "chunks": len(chunks), "edges": len(edges),
+                              "unresolved_edges": sum(e.confidence == "unresolved" for e in edges), "vectors_reused": reused}
     job.snapshot_id, job.status, job.stage, job.progress = snapshot.id, "done", "ingested", 100
     db.commit()
 

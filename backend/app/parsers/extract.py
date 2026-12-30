@@ -61,7 +61,13 @@ def references(node: Node, source: str) -> list[Reference]:
     elif node.type == "export_statement" and node.child_by_field_name("source"):
         found.append(("import", " ".join(text(node).split())))
     elif node.type in {"call", "call_expression"}:
-        found.append(("call", text(node.child_by_field_name("function"))))
+        function = text(node.child_by_field_name("function"))
+        found.append(("call", function))
+        arguments = node.child_by_field_name("arguments")
+        if function == "Depends" and arguments and arguments.named_children:
+            found.append(("depends", text(arguments.named_children[0])))
+    elif node.type in {"typed_parameter", "typed_default_parameter"}:
+        found.append(("annotation", text(node.child_by_field_name("type"))))
     elif node.type == "new_expression":
         found.append(("call", text(node.child_by_field_name("constructor"))))
     elif node.type in {"jsx_opening_element", "jsx_self_closing_element"}:
@@ -102,6 +108,15 @@ def parse(path: str, content: str) -> tuple[list[Symbol], list[Reference], bool]
             head = node.text[: body.start_byte - node.start_byte] if body else node.text.split(b"\n")[0]
             symbols.append(Symbol(kind, name, inner, " ".join(head.decode("utf-8", "replace").split())[:300],
                                   outer.start_point.row + 1, outer.end_point.row + 1))
+        elif node.type == "decorated_definition":  # decorators belong to what they decorate
+            name = text(node.child_by_field_name("definition").child_by_field_name("name"))
+            for child in node.named_children:
+                if child.type == "decorator":
+                    stack.append((child, f"{scope}.{name}" if scope else name, in_class))
+            stack.append((node.child_by_field_name("definition"), scope, in_class))
+            continue
+        elif node.type == "assignment" and not scope and b"Depends(" in node.text:
+            inner = text(node.child_by_field_name("left"))  # a dependency alias, not a symbol
         refs += references(node, inner)
         stack += [(c, inner, inner_class) for c in reversed(node.named_children)]
     return symbols, refs, tree.root_node.has_error
