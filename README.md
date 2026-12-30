@@ -1,6 +1,6 @@
 # RepoPilot AI
 
-Evidence-grounded code intelligence. Status: repository ingestion works; symbols are parsed; dense, BM25 and hybrid search work; no answers yet.
+Evidence-grounded code intelligence. Status: repository ingestion works; symbols are parsed; search and cited answers work. Answers send code excerpts to Gemini, so use public repositories only.
 
 ## Run
     cp .env.example .env    # set POSTGRES_PASSWORD

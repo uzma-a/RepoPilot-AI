@@ -81,6 +81,12 @@ def test_job_flow_and_duplicates(db, monkeypatch):
     assert TEST_PATH.search("backend/tests/a.py") and TEST_PATH.search("x/login.spec.ts")
     assert not TEST_PATH.search("backend/app/latest.py")
     assert client.post(url, json={"query": "def f", "include_tests": False}).json()
+    from app.llm import provider
+    monkeypatch.setattr(provider, "generate_json", lambda *a: ({"sufficient": True, "claims": [
+        {"text": "f exists", "status": "confirmed", "evidence": ["E1"]}]}, {}))
+    chat_url = f"/api/v1/repositories/{first['repository_id']}/chat"
+    answer = client.post(chat_url, json={"question": "what is f"}).json()
+    assert answer["sources"]["E1"]["url"].endswith(f"/blob/{'a' * 40}/app.py#L1-L1")
     second = add()  # same commit again
     jobs.run_once()
     assert client.get(f"/api/v1/jobs/{second['job_id']}").json()["snapshot_id"] == done["snapshot_id"]

@@ -30,6 +30,7 @@ class Hit(BaseModel):
     symbol: str
     score: float
     snippet: str
+    text: str = Field(exclude=True)  # full chunk, for answer generation only
 
 
 @router.post("/repositories/{repository_id}/search", response_model=list[Hit])
@@ -83,5 +84,5 @@ def search(repository_id: int, body: Query) -> list[Hit]:
             c, f = rows[chunk_id]
             text = "\n".join(f.content.split("\n")[c.start_line - 1:c.end_line])
             result.append(Hit(path=f.path, start_line=c.start_line, end_line=c.end_line,
-                              symbol=c.symbol, score=score, snippet=text[:400]))
+                              symbol=c.symbol, score=score, snippet=text[:400], text=text))
         return result

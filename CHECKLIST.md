@@ -10,4 +10,5 @@
 - [x] Phase 4: BM25 search; model loads offline, job stages, clear error without an index
 - [x] Phase 5: RRF hybrid search, optional reranker (quality not yet measured)
 - [x] Metrics code and evaluation runner
-- [ ] Verify 15 gold questions (drafted)
+- [x] Verify 15 gold questions
+- [x] Cited answers with abstention (answer quality not yet measured)
