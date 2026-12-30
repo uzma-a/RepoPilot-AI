@@ -1,0 +1,234 @@
+{
+ "version": "dev-1",
+ "repository": "https://github.com/fastapi/full-stack-fastapi-template",
+ "commit": "7578e890e346fad139e34ce8900fd6b72ef7ccb1",
+ "questions": [
+  {
+   "id": "q01",
+   "category": "lookup",
+   "question": "How is the current user authenticated from the token?",
+   "gold": [
+    {
+     "path": "backend/app/api/deps.py",
+     "start": 30,
+     "end": 46,
+     "what": "get_current_user"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "q02",
+   "category": "lookup",
+   "question": "Where are access tokens created and signed?",
+   "gold": [
+    {
+     "path": "backend/app/core/security.py",
+     "start": 22,
+     "end": 26,
+     "what": "create_access_token"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "q03",
+   "category": "flow",
+   "question": "What happens when a user logs in with email and password?",
+   "gold": [
+    {
+     "path": "backend/app/api/routes/login.py",
+     "start": 23,
+     "end": 42,
+     "what": "login_access_token"
+    },
+    {
+     "path": "backend/app/crud.py",
+     "start": 45,
+     "end": 60,
+     "what": "authenticate"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "q04",
+   "category": "lookup",
+   "question": "How are passwords hashed?",
+   "gold": [
+    {
+     "path": "backend/app/core/security.py",
+     "start": 11,
+     "end": 16,
+     "what": "lines 11-16"
+    },
+    {
+     "path": "backend/app/core/security.py",
+     "start": 35,
+     "end": 36,
+     "what": "get_password_hash"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "q05",
+   "category": "flow",
+   "question": "Are old password hashes upgraded when a user signs in?",
+   "gold": [
+    {
+     "path": "backend/app/crud.py",
+     "start": 45,
+     "end": 60,
+     "what": "authenticate"
+    },
+    {
+     "path": "backend/app/core/security.py",
+     "start": 29,
+     "end": 32,
+     "what": "verify_password"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "q06",
+   "category": "lookup",
+   "question": "Which check restricts endpoints to superusers?",
+   "gold": [
+    {
+     "path": "backend/app/api/deps.py",
+     "start": 52,
+     "end": 57,
+     "what": "get_current_active_superuser"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "q07",
+   "category": "lookup",
+   "question": "Where is user registration handled?",
+   "gold": [
+    {
+     "path": "backend/app/api/routes/users.py",
+     "start": 146,
+     "end": 159,
+     "what": "register_user"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "q08",
+   "category": "lookup",
+   "question": "How is the first superuser created?",
+   "gold": [
+    {
+     "path": "backend/app/core/db.py",
+     "start": 15,
+     "end": 33,
+     "what": "init_db"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "q09",
+   "category": "debug",
+   "question": "Why does password recovery give the same response for unknown emails?",
+   "gold": [
+    {
+     "path": "backend/app/api/routes/login.py",
+     "start": 53,
+     "end": 74,
+     "what": "recover_password"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "q10",
+   "category": "debug",
+   "question": "A user gets 'Inactive user' when calling a protected endpoint. Where does that come from?",
+   "gold": [
+    {
+     "path": "backend/app/api/deps.py",
+     "start": 30,
+     "end": 46,
+     "what": "get_current_user"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "q11",
+   "category": "debug",
+   "question": "Users are sent back to the login page unexpectedly. What in the frontend does that?",
+   "gold": [
+    {
+    "path": "frontend/src/routes/_layout.tsx",
+    "start": 12,
+    "end": 21,
+    "what": "lines 12-21"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "q12",
+   "category": "flow",
+   "question": "How does the frontend attach the token to API requests?",
+   "gold": [
+    {
+     "path": "frontend/src/main.tsx",
+     "start": 17,
+     "end": 20,
+     "what": "lines 17-20"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "q13",
+   "category": "flow",
+   "question": "Where does the frontend store the token after login?",
+   "gold": [
+    {
+     "path": "frontend/src/hooks/useAuth.ts",
+     "start": 41,
+     "end": 46,
+     "what": "lines 41-46"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "q14",
+   "category": "impact",
+   "question": "Which parts of a password reset depend on update_user?",
+   "gold": [
+    {
+     "path": "backend/app/api/routes/login.py",
+     "start": 77,
+     "end": 97,
+     "what": "reset_password"
+    },
+    {
+     "path": "backend/app/crud.py",
+     "start": 20,
+     "end": 31,
+     "what": "update_user"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "q15",
+   "category": "unanswerable",
+   "question": "How is refresh token rotation implemented?",
+   "gold": [],
+   "verified": true
+  }
+ ]
+}
