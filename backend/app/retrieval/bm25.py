@@ -6,6 +6,9 @@ from sqlalchemy.orm import Session
 from app.db.models import CodeChunk, SourceFile
 from app.db.session import get_engine
 
+# Question words that say nothing about which code is wanted
+STOPWORDS = frozenset("a an and are as at be by do does for from how i in is it of on or that the "
+                      "this to what when where which who why with".split())
 _WORD = re.compile(r"[A-Za-z0-9_]+")
 _PART = re.compile(r"[A-Z]+(?=[A-Z][a-z]|\d|_|$)|[A-Z]?[a-z]+|\d+|[A-Z]+")
 
@@ -39,7 +42,7 @@ def build(snapshot_id: int, scheme: str):
 
 
 def search(query: str, snapshot_id: int, scheme: str, limit: int) -> list[tuple[int, float]]:
-    built, terms = build(snapshot_id, scheme), tokenize(query)
+    built, terms = build(snapshot_id, scheme), [t for t in tokenize(query) if t not in STOPWORDS]
     if not built or not terms:
         return []
     ids, vocab, index = built

@@ -1,3 +1,4 @@
+import re
 from typing import Literal
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
@@ -10,12 +11,14 @@ from app.retrieval import bm25, rerank
 from app.retrieval.fusion import rrf
 
 router = APIRouter()
+TEST_PATH = re.compile(r"(^|/)tests?/|(^|/)test_|\.(spec|test)\.")
 
 
 class Query(BaseModel):
     query: str = Field(min_length=3, max_length=1000)
     scheme: Literal["ast", "fixed"] = "ast"
-    mode: Literal["dense", "bm25", "hybrid"] = "hybrid"
+    mode: Literal["dense", "bm25", "hybrid"] = "dense"  # best recall on the dev set
+    include_tests: bool = True
     rerank: bool = False
     limit: int = Field(5, ge=1, le=20)
 
@@ -43,12 +46,22 @@ def search(repository_id: int, body: Query) -> list[Hit]:
         # Fusion and reranking need more candidates than are finally returned
         pool = 30 if body.mode == "hybrid" or body.rerank else body.limit
 
+        skip: set[int] = set()
+        if not body.include_tests:
+            paths = db.execute(select(CodeChunk.id, SourceFile.path).join(
+                SourceFile, SourceFile.id == CodeChunk.file_id).where(SourceFile.snapshot_id == snapshot))
+            skip = {i for i, path in paths if TEST_PATH.search(path)}
+        fetch = pool * 4 if skip else pool  # so enough results survive the filter
+
+        def keep(found: list[tuple[int, float]]) -> list[tuple[int, float]]:
+            return [(i, s) for i, s in found if i not in skip][:pool]
+
         def dense() -> list[tuple[int, float]]:
             vector = embedder.embed([embedder.QUERY_PREFIX + body.query])[0]
-            return vectors.search(vector, snapshot, body.scheme, pool)
+            return keep(vectors.search(vector, snapshot, body.scheme, fetch))
 
         def lexical() -> list[tuple[int, float]]:
-            return bm25.search(body.query, snapshot, body.scheme, pool)
+            return keep(bm25.search(body.query, snapshot, body.scheme, fetch))
 
         if body.mode == "hybrid":
             hits = rrf([[i for i, _ in dense()], [i for i, _ in lexical()]])[:pool]

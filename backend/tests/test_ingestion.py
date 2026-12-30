@@ -77,6 +77,10 @@ def test_job_flow_and_duplicates(db, monkeypatch):
     for body in ({"mode": "hybrid"}, {"mode": "hybrid", "rerank": True}, {"mode": "dense"}):
         got = client.post(url, json={"query": "def f", **body}).json()
         assert [h["path"] for h in got] == ["app.py"]
+    from app.api.search import TEST_PATH
+    assert TEST_PATH.search("backend/tests/a.py") and TEST_PATH.search("x/login.spec.ts")
+    assert not TEST_PATH.search("backend/app/latest.py")
+    assert client.post(url, json={"query": "def f", "include_tests": False}).json()
     second = add()  # same commit again
     jobs.run_once()
     assert client.get(f"/api/v1/jobs/{second['job_id']}").json()["snapshot_id"] == done["snapshot_id"]

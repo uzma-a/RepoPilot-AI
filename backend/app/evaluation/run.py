@@ -14,7 +14,12 @@ from app.evaluation.metrics import score
 DATASET = Path(__file__).parents[2] / "benchmarks/datasets/template_dev.json"
 CONFIGS = {"baseline_fixed_dense": {"scheme": "fixed", "mode": "dense"},
            "ast_dense": {"mode": "dense"}, "ast_bm25": {"mode": "bm25"},
-           "hybrid": {"mode": "hybrid"}, "hybrid_rerank": {"mode": "hybrid", "rerank": True}}
+           "hybrid": {"mode": "hybrid"}, "hybrid_rerank": {"mode": "hybrid", "rerank": True},
+           "dense_rerank": {"mode": "dense", "rerank": True},
+           "dense_notests": {"mode": "dense", "include_tests": False},
+           "bm25_notests": {"mode": "bm25", "include_tests": False},
+           "hybrid_notests": {"mode": "hybrid", "include_tests": False},
+           "dense_rerank_notests": {"mode": "dense", "rerank": True, "include_tests": False}}
 K = 5
 
 
