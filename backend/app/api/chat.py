@@ -32,7 +32,7 @@ def chat(repository_id: int, body: Question) -> dict:
         raise HTTPException(503, str(exc))
     result = validate(output, set(evidence))
     # Paths and line numbers come from our database, never from the model
-    sources = {key: {"path": e["path"], "start_line": e["start_line"], "end_line": e["end_line"],
+    sources = {key: {"path": e["path"], "start_line": e["start_line"], "end_line": e["end_line"], "code": e["code"],
                      "url": f"{url}/blob/{commit}/{e['path']}#L{e['start_line']}-L{e['end_line']}"}
                for key, e in evidence.items()}
     return {**result, "sources": sources, "commit": commit, "usage": usage}

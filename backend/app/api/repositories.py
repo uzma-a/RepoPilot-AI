@@ -29,6 +29,18 @@ def out(j: IndexingJob) -> JobOut:
                   progress=j.progress, error=j.error, snapshot_id=j.snapshot_id)
 
 
+@router.get("/repositories")
+def list_repositories() -> list[dict]:
+    with Session(get_engine()) as db:
+        result = []
+        for repo in db.scalars(select(Repository).order_by(Repository.id)):
+            stats = db.scalar(select(Snapshot.stats).filter_by(repository_id=repo.id)
+                              .order_by(Snapshot.id.desc()).limit(1)) or {}
+            result.append({"id": repo.id, "name": f"{repo.owner}/{repo.name}", **{
+                k: stats.get(k) for k in ("files", "symbols", "languages")}})
+        return result
+
+
 @router.post("/repositories", status_code=202, response_model=JobOut)
 def add_repository(body: AddRepository) -> JobOut:
     try:

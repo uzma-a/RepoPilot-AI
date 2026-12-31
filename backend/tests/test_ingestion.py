@@ -89,6 +89,7 @@ def test_job_flow_and_duplicates(db, monkeypatch):
     assert answer["sources"]["E1"]["url"].endswith(f"/blob/{'a' * 40}/app.py#L1-L1")
     report = client.post(f"/api/v1/repositories/{first['repository_id']}/impact", json={"symbol": "f"}).json()
     assert report["changed"] == [{"path": "app.py", "symbol": "f"}] and report["direct"] == []
+    assert client.get("/api/v1/repositories").json()[0]["name"] == "o/r"
     second = add()  # same commit again
     jobs.run_once()
     assert client.get(f"/api/v1/jobs/{second['job_id']}").json()["snapshot_id"] == done["snapshot_id"]
