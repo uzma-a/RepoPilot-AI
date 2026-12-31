@@ -12,9 +12,12 @@ from app.api.chat import router as chat
 
 from app.api.graph import router as graph
 
+from app.api.impact import router as impact
+
 app = FastAPI(title="RepoPilot AI")
 app.include_router(router, prefix="/api/v1")
 app.include_router(repositories, prefix="/api/v1")
 app.include_router(search, prefix="/api/v1")
 app.include_router(chat, prefix="/api/v1")
 app.include_router(graph, prefix="/api/v1")
+app.include_router(impact, prefix="/api/v1")

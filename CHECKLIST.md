@@ -12,4 +12,5 @@
 - [x] Metrics code and evaluation runner
 - [x] Verify 15 gold questions
 - [x] Phase 6: import, call and Depends graph (routes and frontend links pending)
+- [x] Phase 7: change-impact report (debugging flow pending)
 - [x] Cited answers with abstention (answer quality not yet measured)
