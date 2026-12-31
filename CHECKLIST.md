@@ -14,4 +14,5 @@
 - [x] Phase 6: import, call and Depends graph (routes and frontend links pending)
 - [x] Phase 7: change-impact report (debugging flow pending)
 - [x] Dashboard: add repository, ask, change impact (evaluation page pending)
+- [x] Strategy C: graph expansion (effect not yet measured)
 - [x] Cited answers with abstention (answer quality not yet measured)

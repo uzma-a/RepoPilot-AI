@@ -38,7 +38,7 @@ export default function Workspace() {
         {(["ask", "impact"] as const).map((t) => (
           <button key={t} aria-pressed={tab === t} disabled={busy}
             className={`rounded-md border px-3 py-1 ${tab === t ? "border-indigo-500 font-semibold" : "border-zinc-400"}`}
-            onClick={() => { setTab(t); setText(""); setError(""); }}>
+            onClick={() => { setTab(t); setText(""); setError(""); setAnswer(null); setImpact(null); }}>
             {t === "ask" ? "Ask or debug" : "Change impact"}
           </button>
         ))}

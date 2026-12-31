@@ -8,6 +8,7 @@ from app.db.models import CodeChunk, Snapshot, SourceFile
 from app.db.session import get_engine
 from app.indexing import embedder, vectors
 from app.retrieval import bm25, rerank
+from app.retrieval.expand import expand
 from app.retrieval.fusion import rrf
 
 router = APIRouter()
@@ -19,6 +20,7 @@ class Query(BaseModel):
     scheme: Literal["ast", "fixed"] = "ast"
     mode: Literal["dense", "bm25", "hybrid"] = "dense"  # best recall on the dev set
     include_tests: bool = True
+    graph: bool = False  # add graph neighbors of the best hits (AST chunks only)
     rerank: bool = False
     limit: int = Field(5, ge=1, le=20)
 
@@ -45,7 +47,7 @@ def search(repository_id: int, body: Query) -> list[Hit]:
         if snapshot is None:
             raise HTTPException(409, "No search index yet. Wait for the indexing job to finish")
         # Fusion and reranking need more candidates than are finally returned
-        pool = 30 if body.mode == "hybrid" or body.rerank else body.limit
+        pool = 30 if body.mode == "hybrid" or body.rerank or body.graph else body.limit
 
         skip: set[int] = set()
         if not body.include_tests:
@@ -80,6 +82,8 @@ def search(repository_id: int, body: Query) -> list[Hit]:
                 passages.append(f"{f.path} {c.symbol}\n{body_text}" if c.scheme == "ast" else body_text)
             scores = rerank.score(body.query, passages)
             hits = sorted(zip([i for i, _ in hits], scores), key=lambda x: -x[1])
+        if body.graph and body.scheme == "ast":
+            hits = expand(db, snapshot, body.query, hits, rows, skip, body.limit)
         for chunk_id, score in hits[:body.limit]:
             c, f = rows[chunk_id]
             text = "\n".join(f.content.split("\n")[c.start_line - 1:c.end_line])
