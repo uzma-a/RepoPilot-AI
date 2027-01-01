@@ -30,20 +30,25 @@ flowchart LR
 A question goes: dense search (test files excluded unless asked for), cross-encoder rerank, top 8 chunks to the model, then the server validates every cited evidence ID. File paths and line numbers come from the database, never from the model.
 
 ## Results
-Recall@8 on 14 questions about [full-stack-fastapi-template](https://github.com/fastapi/full-stack-fastapi-template).
+Retrieval only, top 8, on [full-stack-fastapi-template](https://github.com/fastapi/full-stack-fastapi-template). The test questions and gold answers were fixed and committed before the run, and no setting was changed afterwards.
 
-| Strategy | Recall@8 | MRR | Avg latency |
-| --- | --- | --- | --- |
-| Fixed chunks + dense (baseline) | 0.679 | 0.231 | 32 ms |
-| AST chunks + dense | 0.643 | 0.431 | 32 ms |
-| Hybrid (RRF) | 0.500 | 0.326 | 70 ms |
-| Dense, test files excluded | 0.679 | 0.524 | 72 ms |
-| **Dense + rerank, tests excluded (used in chat)** | **0.786** | **0.588** | 2.0 s |
-| Same with graph expansion | 0.750 | 0.588 | 2.7 s |
+| Strategy | Test Recall@8 (18 q) | Test MRR | Dev Recall@8 (14 q) | Test latency |
+| --- | --- | --- | --- | --- |
+| Fixed chunks + dense (baseline) | 0.681 | 0.590 | 0.679 | 37 ms |
+| AST chunks + dense | 0.833 | 0.780 | 0.643 | 36 ms |
+| BM25 | 0.389 | 0.303 | 0.464 | 5 ms |
+| Hybrid (RRF) | 0.792 | 0.550 | 0.500 | 70 ms |
+| Dense, test files excluded | 0.889 | 0.886 | 0.679 | 76 ms |
+| **Dense + rerank, tests excluded (used in chat)** | **0.861** | **0.847** | 0.786 | 1.9 s |
+| Same with graph expansion | 0.917 | 0.847 | 0.750 | 2.7 s |
 
-**Read these with care.** This is a small *development* set that was also used for tuning, so the numbers are optimistic. A held-out set is still to be done. The gold answers contain no test files, which favours excluding them. Answer quality (faithfulness, citation accuracy) has not been measured. Latency is from a laptop CPU.
+**Findings**
+- AST chunking beat the fixed-size baseline on the held-out set in both Recall@8 and MRR.
+- BM25 and hybrid never beat the matching dense setup.
+- Reranking helped on the dev set but **not** on the test set, where plain dense with tests excluded scored higher and was far faster. The chat setting was chosen on dev data and has not been changed to fit the test set.
+- Graph expansion had the highest test recall but had lowered it on dev. Each gap is about one question, so the effect is unproven.
 
-What the experiments showed: AST chunking improved ranking (MRR) but not Recall@8 over the baseline; hybrid search did not beat dense; graph expansion did not help on this set.
+**Limits of this evaluation:** one repository and few questions; questions were written with AI help after the system was built, then checked by hand; any overlap with a gold line counts as a hit; answer faithfulness and citation accuracy are not yet measured.
 
 ## Run it
 Needs Docker and a [Gemini API key](https://aistudio.google.com/).
