@@ -1,4 +1,4 @@
-"""python -m app.evaluation.run REPOSITORY_ID : compares retrieval strategies."""
+"""python -m app.evaluation.run REPOSITORY_ID [DATASET] : compares retrieval strategies."""
 import json
 import sys
 import time
@@ -11,7 +11,7 @@ from app.db.models import Snapshot
 from app.db.session import get_engine
 from app.evaluation.metrics import score
 
-DATASET = Path(__file__).parents[2] / "benchmarks/datasets/template_dev.json"
+DATASETS = Path(__file__).parents[2] / "benchmarks/datasets"
 CONFIGS = {"baseline_fixed_dense": {"scheme": "fixed", "mode": "dense"},
            "ast_dense": {"mode": "dense"}, "ast_bm25": {"mode": "bm25"},
            "hybrid": {"mode": "hybrid"}, "hybrid_rerank": {"mode": "hybrid", "rerank": True},
@@ -24,8 +24,8 @@ CONFIGS = {"baseline_fixed_dense": {"scheme": "fixed", "mode": "dense"},
 K = 5
 
 
-def main(repository_id: int) -> None:
-    data = json.loads(DATASET.read_text())
+def main(repository_id: int, dataset: str = "template_dev") -> None:
+    data = json.loads((DATASETS / f"{dataset}.json").read_text())
     with Session(get_engine()) as db:
         commit = db.scalar(select(Snapshot.commit_sha).filter_by(repository_id=repository_id)
                            .order_by(Snapshot.id.desc()).limit(1))
@@ -55,4 +55,4 @@ def main(repository_id: int) -> None:
 
 
 if __name__ == "__main__":
-    main(int(sys.argv[1]))
+    main(int(sys.argv[1]), *sys.argv[2:3])

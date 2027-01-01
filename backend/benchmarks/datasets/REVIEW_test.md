@@ -1,0 +1,50 @@
+# Held-out questions to verify
+
+Check each link, then set `verified` to `true` in `template_test.json`. Do this before running any evaluation on this set.
+
+- **t01** How is a password reset token generated, and how long is it valid?
+  - [backend/app/utils.py 105-115](https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/utils.py#L105-L115)
+- **t02** How is a password reset token validated?
+  - [backend/app/utils.py 118-125](https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/utils.py#L118-L125)
+- **t03** How are emails actually sent over SMTP?
+  - [backend/app/utils.py 34-57](https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/utils.py#L34-L57)
+- **t04** Who is allowed to delete an item?
+  - [backend/app/api/routes/items.py 99-113](https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/api/routes/items.py#L99-L113)
+- **t05** How does the item list differ between superusers and normal users?
+  - [backend/app/api/routes/items.py 13-45](https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/api/routes/items.py#L13-L45)
+- **t06** What happens to a user's items when a superuser deletes that user?
+  - [backend/app/api/routes/users.py 214-232](https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/api/routes/users.py#L214-L232)
+- **t07** A superuser gets an error when deleting their own account from settings. Why?
+  - [backend/app/api/routes/users.py 132-143](https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/api/routes/users.py#L132-L143)
+- **t08** Changing my own password fails. Which checks can reject it?
+  - [backend/app/api/routes/users.py 103-121](https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/api/routes/users.py#L103-L121)
+- **t09** How is a duplicate email prevented when users update their own profile?
+  - [backend/app/api/routes/users.py 81-100](https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/api/routes/users.py#L81-L100)
+- **t10** What happens, including the email, when an admin creates a new user?
+  - [backend/app/api/routes/users.py 54-78](https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/api/routes/users.py#L54-L78)
+  - [backend/app/utils.py 87-102](https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/utils.py#L87-L102)
+  - [backend/app/utils.py 34-57](https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/utils.py#L34-L57)
+- **t11** Trace the password recovery email from the API request to sending.
+  - [backend/app/api/routes/login.py 53-74](https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/api/routes/login.py#L53-L74)
+  - [backend/app/utils.py 105-115](https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/utils.py#L105-L115)
+  - [backend/app/utils.py 70-84](https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/utils.py#L70-L84)
+  - [backend/app/utils.py 34-57](https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/utils.py#L34-L57)
+- **t12** How does the app stop default secrets being used outside development?
+  - [backend/app/core/config.py 68-77](https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/core/config.py#L68-L77)
+  - [backend/app/core/config.py 79-88](https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/core/config.py#L79-L88)
+- **t13** Which condition turns email features on?
+  - [backend/app/core/config.py 59-62](https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/core/config.py#L59-L62)
+- **t14** How is CORS configured?
+  - [backend/app/main.py 27-33](https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/main.py#L27-L33)
+- **t15** How does the frontend keep non-superusers out of the admin page?
+  - [frontend/src/routes/_layout/admin.tsx 22-29](https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/routes/_layout/admin.tsx#L22-L29)
+- **t16** How does the frontend turn an API error into a message for the user?
+  - [frontend/src/utils.ts 3-15](https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/utils.ts#L3-L15)
+- **t17** How is the owner of a newly created item set?
+  - [backend/app/api/routes/items.py 61-72](https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/api/routes/items.py#L61-L72)
+- **t18** What happens in the frontend when a user logs out?
+  - [frontend/src/hooks/useAuth.ts 56-59](https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/hooks/useAuth.ts#L56-L59)
+- **t19** How is two-factor authentication implemented?
+  - No answer should exist.
+- **t20** How are API rate limits enforced?
+  - No answer should exist.

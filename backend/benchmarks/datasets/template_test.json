@@ -1,0 +1,339 @@
+{
+ "version": "test-1",
+ "repository": "https://github.com/fastapi/full-stack-fastapi-template",
+ "commit": "7578e890e346fad139e34ce8900fd6b72ef7ccb1",
+ "questions": [
+  {
+   "id": "t01",
+   "category": "lookup",
+   "question": "How is a password reset token generated, and how long is it valid?",
+   "gold": [
+    {
+     "path": "backend/app/utils.py",
+     "start": 105,
+     "end": 115,
+     "what": "generate_password_reset_token"
+    },
+    {
+     "path": "backend/app/core/config.py",
+     "start": 57,
+     "end": 57,
+     "what": "line 57"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "t02",
+   "category": "lookup",
+   "question": "How is a password reset token validated?",
+   "gold": [
+    {
+     "path": "backend/app/utils.py",
+     "start": 118,
+     "end": 125,
+     "what": "verify_password_reset_token"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "t03",
+   "category": "lookup",
+   "question": "How are emails actually sent over SMTP?",
+   "gold": [
+    {
+     "path": "backend/app/utils.py",
+     "start": 34,
+     "end": 57,
+     "what": "send_email"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "t04",
+   "category": "lookup",
+   "question": "Who is allowed to delete an item?",
+   "gold": [
+    {
+     "path": "backend/app/api/routes/items.py",
+     "start": 99,
+     "end": 113,
+     "what": "delete_item"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "t05",
+   "category": "flow",
+   "question": "How does the item list differ between superusers and normal users?",
+   "gold": [
+    {
+     "path": "backend/app/api/routes/items.py",
+     "start": 13,
+     "end": 45,
+     "what": "read_items"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "t06",
+   "category": "impact",
+   "question": "What happens to a user's items when a superuser deletes that user?",
+   "gold": [
+    {
+     "path": "backend/app/api/routes/users.py",
+     "start": 214,
+     "end": 232,
+     "what": "delete_user"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "t07",
+   "category": "debug",
+   "question": "A superuser gets an error when deleting their own account from settings. Why?",
+   "gold": [
+    {
+     "path": "backend/app/api/routes/users.py",
+     "start": 132,
+     "end": 143,
+     "what": "delete_user_me"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "t08",
+   "category": "debug",
+   "question": "Changing my own password fails. Which checks can reject it?",
+   "gold": [
+    {
+     "path": "backend/app/api/routes/users.py",
+     "start": 103,
+     "end": 121,
+     "what": "update_password_me"
+    },
+    {
+     "path": "backend/app/models.py",
+     "start": 45,
+     "end": 47,
+     "what": "UpdatePassword"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "t09",
+   "category": "lookup",
+   "question": "How is a duplicate email prevented when users update their own profile?",
+   "gold": [
+    {
+     "path": "backend/app/api/routes/users.py",
+     "start": 81,
+     "end": 100,
+     "what": "update_user_me"
+    },
+    {
+     "path": "backend/app/models.py",
+     "start": 14,
+     "end": 14,
+     "what": "line 14"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "t10",
+   "category": "multi",
+   "question": "What happens, including the email, when an admin creates a new user?",
+   "gold": [
+    {
+     "path": "backend/app/api/routes/users.py",
+     "start": 54,
+     "end": 78,
+     "what": "create_user"
+    },
+    {
+     "path": "backend/app/utils.py",
+     "start": 87,
+     "end": 102,
+     "what": "generate_new_account_email"
+    },
+    {
+     "path": "backend/app/utils.py",
+     "start": 34,
+     "end": 57,
+     "what": "send_email"
+    },
+    {
+     "path": "backend/app/crud.py",
+     "start": 10,
+     "end": 17,
+     "what": "create_user"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "t11",
+   "category": "multi",
+   "question": "Trace the password recovery email from the API request to sending.",
+   "gold": [
+    {
+     "path": "backend/app/api/routes/login.py",
+     "start": 53,
+     "end": 74,
+     "what": "recover_password"
+    },
+    {
+     "path": "backend/app/utils.py",
+     "start": 105,
+     "end": 115,
+     "what": "generate_password_reset_token"
+    },
+    {
+     "path": "backend/app/utils.py",
+     "start": 70,
+     "end": 84,
+     "what": "generate_reset_password_email"
+    },
+    {
+     "path": "backend/app/utils.py",
+     "start": 34,
+     "end": 57,
+     "what": "send_email"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "t12",
+   "category": "multi",
+   "question": "How does the app stop default secrets being used outside development?",
+   "gold": [
+    {
+     "path": "backend/app/core/config.py",
+     "start": 68,
+     "end": 77,
+     "what": "Settings._check_default_secret"
+    },
+    {
+     "path": "backend/app/core/config.py",
+     "start": 79,
+     "end": 88,
+     "what": "Settings._enforce_non_default_secrets"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "t13",
+   "category": "lookup",
+   "question": "Which condition turns email features on?",
+   "gold": [
+    {
+     "path": "backend/app/core/config.py",
+     "start": 59,
+     "end": 62,
+     "what": "Settings.emails_enabled"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "t14",
+   "category": "lookup",
+   "question": "How is CORS configured?",
+   "gold": [
+    {
+     "path": "backend/app/main.py",
+     "start": 27,
+     "end": 33,
+     "what": "lines 27-33"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "t15",
+   "category": "lookup",
+   "question": "How does the frontend keep non-superusers out of the admin page?",
+   "gold": [
+    {
+     "path": "frontend/src/routes/_layout/admin.tsx",
+     "start": 22,
+     "end": 29,
+     "what": "lines 22-29"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "t16",
+   "category": "flow",
+   "question": "How does the frontend turn an API error into a message for the user?",
+   "gold": [
+    {
+     "path": "frontend/src/utils.ts",
+     "start": 3,
+     "end": 15,
+     "what": "extractErrorMessage"
+    },
+    {
+     "path": "frontend/src/utils.ts",
+     "start": 17,
+     "end": 20,
+     "what": "handleError"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "t17",
+   "category": "flow",
+   "question": "How is the owner of a newly created item set?",
+   "gold": [
+    {
+     "path": "backend/app/api/routes/items.py",
+     "start": 61,
+     "end": 72,
+     "what": "create_item"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "t18",
+   "category": "flow",
+   "question": "What happens in the frontend when a user logs out?",
+   "gold": [
+    {
+     "path": "frontend/src/hooks/useAuth.ts",
+     "start": 56,
+     "end": 59,
+     "what": "useAuth.logout"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "t19",
+   "category": "unanswerable",
+   "question": "How is two-factor authentication implemented?",
+   "gold": [],
+   "verified": true
+  },
+  {
+   "id": "t20",
+   "category": "unanswerable",
+   "question": "How are API rate limits enforced?",
+   "gold": [],
+   "verified": true
+  }
+ ]
+}
