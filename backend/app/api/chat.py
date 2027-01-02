@@ -19,7 +19,7 @@ class Question(BaseModel):
 @router.post("/repositories/{repository_id}/chat")
 def chat(repository_id: int, body: Question) -> dict:
     tests = body.include_tests if body.include_tests is not None else "test" in body.question.lower()
-    hits = search(repository_id, Query(query=body.question, limit=8, include_tests=tests, rerank=True))
+    hits = search(repository_id, Query(query=body.question, limit=8, include_tests=tests))
     evidence = {f"E{n}": {"path": h.path, "start_line": h.start_line, "end_line": h.end_line,
                           "code": h.text} for n, h in enumerate(hits, start=1)}
     with Session(get_engine()) as db:

@@ -27,28 +27,28 @@ flowchart LR
   API --> LLM[Gemini via provider interface]
 ```
 
-A question goes: dense search (test files excluded unless asked for), cross-encoder rerank, top 8 chunks to the model, then the server validates every cited evidence ID. File paths and line numbers come from the database, never from the model.
+A question goes: dense search (test files excluded unless asked for), top 8 chunks to the model, then the server validates every cited evidence ID. File paths and line numbers come from the database, never from the model.
 
 ## Results
-Retrieval only, top 8, on [full-stack-fastapi-template](https://github.com/fastapi/full-stack-fastapi-template). The test questions and gold answers were fixed and committed before the run, and no setting was changed afterwards.
+Retrieval only, top 8, on [full-stack-fastapi-template](https://github.com/fastapi/full-stack-fastapi-template). Two held-out sets of 18 answerable questions each were fixed and committed before they were run. A separate 14-question dev set was used for tuning.
 
-| Strategy | Test Recall@8 (18 q) | Test MRR | Dev Recall@8 (14 q) | Test latency |
+| Strategy | Test 1 Recall@8 | Test 2 Recall@8 | Mean of tests | Mean MRR |
 | --- | --- | --- | --- | --- |
-| Fixed chunks + dense (baseline) | 0.681 | 0.590 | 0.679 | 37 ms |
-| AST chunks + dense | 0.833 | 0.780 | 0.643 | 36 ms |
-| BM25 | 0.389 | 0.303 | 0.464 | 5 ms |
-| Hybrid (RRF) | 0.792 | 0.550 | 0.500 | 70 ms |
-| Dense, test files excluded | 0.889 | 0.886 | 0.679 | 76 ms |
-| **Dense + rerank, tests excluded (used in chat)** | **0.861** | **0.847** | 0.786 | 1.9 s |
-| Same with graph expansion | 0.917 | 0.847 | 0.750 | 2.7 s |
+| Fixed chunks + dense (baseline) | 0.681 | 0.417 | 0.549 | 0.493 |
+| AST chunks + dense | 0.833 | 0.722 | 0.778 | 0.688 |
+| BM25 | 0.389 | 0.444 | 0.417 | 0.268 |
+| Hybrid (RRF) | 0.792 | 0.667 | 0.730 | 0.504 |
+| **Dense, test files excluded (used in chat)** | 0.889 | 0.778 | **0.833** | **0.793** |
+| Dense + rerank, tests excluded | 0.861 | 0.694 | 0.778 | 0.634 |
+| Graph expansion (with rerank) | 0.917 | 0.694 | 0.806 | 0.634 |
 
 **Findings**
-- AST chunking beat the fixed-size baseline on the held-out set in both Recall@8 and MRR.
-- BM25 and hybrid never beat the matching dense setup.
-- Reranking helped on the dev set but **not** on the test set, where plain dense with tests excluded scored higher and was far faster. The chat setting was chosen on dev data and has not been changed to fit the test set.
-- Graph expansion had the highest test recall but had lowered it on dev. Each gap is about one question, so the effect is unproven.
+- AST chunking beat fixed-size chunks on both held-out sets.
+- Hybrid search did not beat dense.
+- Reranking helped on the dev set but hurt on both test sets, so it was removed from chat. Because that choice used the test results, the chat row is no longer an unbiased estimate.
+- Graph expansion added no consistent gain.
 
-**Limits of this evaluation:** one repository and few questions; questions were written with AI help after the system was built, then checked by hand; any overlap with a gold line counts as a hit; answer faithfulness and citation accuracy are not yet measured.
+**Limits:** one repository; questions written with AI help after the system was built, then checked by hand; any overlap with a gold line counts as a hit.
 
 ## Run it
 Needs Docker and a [Gemini API key](https://aistudio.google.com/).

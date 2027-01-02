@@ -1,0 +1,1714 @@
+{
+ "dataset": "test-2",
+ "commit": "7578e890e346fad139e34ce8900fd6b72ef7ccb1",
+ "k": 8,
+ "unverified": 0,
+ "run_at": "2027-01-02T09:32:18.490625+00:00",
+ "results": {
+  "baseline_fixed_dense": {
+   "mean": {
+    "recall": 0.4166666666666667,
+    "precision": 0.06944444444444445,
+    "mrr": 0.3958333333333333,
+    "ndcg": 0.34407924464540396,
+    "latency_ms": 26.14682100000228
+   },
+   "questions": [
+    {
+     "id": "u01",
+     "recall": 1.0,
+     "precision": 0.25,
+     "mrr": 1.0,
+     "ndcg": 1.0,
+     "latency_ms": 24.757704999998964
+    },
+    {
+     "id": "u02",
+     "recall": 0.5,
+     "precision": 0.125,
+     "mrr": 1.0,
+     "ndcg": 0.6131471927654584,
+     "latency_ms": 30.281598000001964
+    },
+    {
+     "id": "u03",
+     "recall": 0.0,
+     "precision": 0.0,
+     "mrr": 0.0,
+     "ndcg": 0.0,
+     "latency_ms": 27.425327999992533
+    },
+    {
+     "id": "u04",
+     "recall": 0.0,
+     "precision": 0.0,
+     "mrr": 0.0,
+     "ndcg": 0.0,
+     "latency_ms": 33.352956000001655
+    },
+    {
+     "id": "u05",
+     "recall": 0.5,
+     "precision": 0.125,
+     "mrr": 0.5,
+     "ndcg": 0.38685280723454163,
+     "latency_ms": 24.95424700001081
+    },
+    {
+     "id": "u06",
+     "recall": 0.0,
+     "precision": 0.0,
+     "mrr": 0.0,
+     "ndcg": 0.0,
+     "latency_ms": 24.940049999997882
+    },
+    {
+     "id": "u07",
+     "recall": 0.5,
+     "precision": 0.125,
+     "mrr": 0.5,
+     "ndcg": 0.38685280723454163,
+     "latency_ms": 27.37006899999983
+    },
+    {
+     "id": "u08",
+     "recall": 1.0,
+     "precision": 0.125,
+     "mrr": 1.0,
+     "ndcg": 1.0,
+     "latency_ms": 24.225165000004267
+    },
+    {
+     "id": "u09",
+     "recall": 0.0,
+     "precision": 0.0,
+     "mrr": 0.0,
+     "ndcg": 0.0,
+     "latency_ms": 25.83122400000093
+    },
+    {
+     "id": "u10",
+     "recall": 1.0,
+     "precision": 0.125,
+     "mrr": 1.0,
+     "ndcg": 1.0,
+     "latency_ms": 25.49814099999992
+    },
+    {
+     "id": "u11",
+     "recall": 1.0,
+     "precision": 0.125,
+     "mrr": 1.0,
+     "ndcg": 1.0,
+     "latency_ms": 24.622602000007987
+    },
+    {
+     "id": "u12",
+     "recall": 0.0,
+     "precision": 0.0,
+     "mrr": 0.0,
+     "ndcg": 0.0,
+     "latency_ms": 24.243375000011724
+    },
+    {
+     "id": "u13",
+     "recall": 1.0,
+     "precision": 0.125,
+     "mrr": 1.0,
+     "ndcg": 0.6131471927654584,
+     "latency_ms": 20.255573000000027
+    },
+    {
+     "id": "u14",
+     "recall": 1.0,
+     "precision": 0.125,
+     "mrr": 0.125,
+     "ndcg": 0.19342640361727081,
+     "latency_ms": 22.048662000003105
+    },
+    {
+     "id": "u15",
+     "recall": 0.0,
+     "precision": 0.0,
+     "mrr": 0.0,
+     "ndcg": 0.0,
+     "latency_ms": 25.96102699999392
+    },
+    {
+     "id": "u16",
+     "recall": 0.0,
+     "precision": 0.0,
+     "mrr": 0.0,
+     "ndcg": 0.0,
+     "latency_ms": 25.746905000005427
+    },
+    {
+     "id": "u17",
+     "recall": 0.0,
+     "precision": 0.0,
+     "mrr": 0.0,
+     "ndcg": 0.0,
+     "latency_ms": 27.582426999998688
+    },
+    {
+     "id": "u18",
+     "recall": 0.0,
+     "precision": 0.0,
+     "mrr": 0.0,
+     "ndcg": 0.0,
+     "latency_ms": 31.545724000011433
+    }
+   ]
+  },
+  "ast_dense": {
+   "mean": {
+    "recall": 0.7222222222222222,
+    "precision": 0.125,
+    "mrr": 0.5958994708994709,
+    "ndcg": 0.6145480364937563,
+    "latency_ms": 24.38671594444486
+   },
+   "questions": [
+    {
+     "id": "u01",
+     "recall": 1.0,
+     "precision": 0.125,
+     "mrr": 1.0,
+     "ndcg": 1.0,
+     "latency_ms": 25.749349000008692
+    },
+    {
+     "id": "u02",
+     "recall": 1.0,
+     "precision": 0.25,
+     "mrr": 1.0,
+     "ndcg": 0.8315546295836225,
+     "latency_ms": 28.396991000008143
+    },
+    {
+     "id": "u03",
+     "recall": 1.0,
+     "precision": 0.125,
+     "mrr": 1.0,
+     "ndcg": 1.0,
+     "latency_ms": 26.95408900000018
+    },
+    {
+     "id": "u04",
+     "recall": 1.0,
+     "precision": 0.125,
+     "mrr": 1.0,
+     "ndcg": 1.0,
+     "latency_ms": 23.400784999992652
+    },
+    {
+     "id": "u05",
+     "recall": 1.0,
+     "precision": 0.25,
+     "mrr": 1.0,
+     "ndcg": 1.0,
+     "latency_ms": 27.355362000008654
+    },
+    {
+     "id": "u06",
+     "recall": 0.0,
+     "precision": 0.0,
+     "mrr": 0.0,
+     "ndcg": 0.0,
+     "latency_ms": 23.88330599998767
+    },
+    {
+     "id": "u07",
+     "recall": 0.5,
+     "precision": 0.125,
+     "mrr": 0.25,
+     "ndcg": 0.2640681225725909,
+     "latency_ms": 24.620523999999477
+    },
+    {
+     "id": "u08",
+     "recall": 1.0,
+     "precision": 0.125,
+     "mrr": 0.5,
+     "ndcg": 0.6309297535714575,
+     "latency_ms": 22.90215700000431
+    },
+    {
+     "id": "u09",
+     "recall": 1.0,
+     "precision": 0.125,
+     "mrr": 0.5,
+     "ndcg": 0.6309297535714575,
+     "latency_ms": 25.67595799999367
+    },
+    {
+     "id": "u10",
+     "recall": 1.0,
+     "precision": 0.125,
+     "mrr": 1.0,
+     "ndcg": 1.0,
+     "latency_ms": 22.306001000004017
+    },
+    {
+     "id": "u11",
+     "recall": 1.0,
+     "precision": 0.125,
+     "mrr": 1.0,
+     "ndcg": 1.0,
+     "latency_ms": 24.834498000004146
+    },
+    {
+     "id": "u12",
+     "recall": 0.0,
+     "precision": 0.0,
+     "mrr": 0.0,
+     "ndcg": 0.0,
+     "latency_ms": 24.1896610000083
+    },
+    {
+     "id": "u13",
+     "recall": 1.0,
+     "precision": 0.25,
+     "mrr": 1.0,
+     "ndcg": 1.0,
+     "latency_ms": 19.395055000003936
+    },
+    {
+     "id": "u14",
+     "recall": 1.0,
+     "precision": 0.25,
+     "mrr": 1.0,
+     "ndcg": 1.0,
+     "latency_ms": 21.137066999997955
+    },
+    {
+     "id": "u15",
+     "recall": 0.0,
+     "precision": 0.0,
+     "mrr": 0.0,
+     "ndcg": 0.0,
+     "latency_ms": 21.518051999990462
+    },
+    {
+     "id": "u16",
+     "recall": 0.5,
+     "precision": 0.125,
+     "mrr": 0.14285714285714285,
+     "ndcg": 0.20438239758848611,
+     "latency_ms": 23.972524000001272
+    },
+    {
+     "id": "u17",
+     "recall": 0.0,
+     "precision": 0.0,
+     "mrr": 0.0,
+     "ndcg": 0.0,
+     "latency_ms": 26.221054000004074
+    },
+    {
+     "id": "u18",
+     "recall": 1.0,
+     "precision": 0.125,
+     "mrr": 0.3333333333333333,
+     "ndcg": 0.5,
+     "latency_ms": 26.44845399998985
+    }
+   ]
+  },
+  "ast_bm25": {
+   "mean": {
+    "recall": 0.4444444444444444,
+    "precision": 0.06944444444444445,
+    "mrr": 0.23333333333333334,
+    "ndcg": 0.27805108341585993,
+    "latency_ms": 6.013939777778729
+   },
+   "questions": [
+    {
+     "id": "u01",
+     "recall": 1.0,
+     "precision": 0.125,
+     "mrr": 0.3333333333333333,
+     "ndcg": 0.5,
+     "latency_ms": 4.48693399999911
+    },
+    {
+     "id": "u02",
+     "recall": 0.0,
+     "precision": 0.0,
+     "mrr": 0.0,
+     "ndcg": 0.0,
+     "latency_ms": 5.369082999990837
+    },
+    {
+     "id": "u03",
+     "recall": 0.0,
+     "precision": 0.0,
+     "mrr": 0.0,
+     "ndcg": 0.0,
+     "latency_ms": 4.310470000007172
+    },
+    {
+     "id": "u04",
+     "recall": 1.0,
+     "precision": 0.125,
+     "mrr": 0.2,
+     "ndcg": 0.38685280723454163,
+     "latency_ms": 4.160000000013042
+    },
+    {
+     "id": "u05",
+     "recall": 0.0,
+     "precision": 0.0,
+     "mrr": 0.0,
+     "ndcg": 0.0,
+     "latency_ms": 3.830075999999849
+    },
+    {
+     "id": "u06",
+     "recall": 0.0,
+     "precision": 0.0,
+     "mrr": 0.0,
+     "ndcg": 0.0,
+     "latency_ms": 5.670825000009927
+    },
+    {
+     "id": "u07",
+     "recall": 0.0,
+     "precision": 0.0,
+     "mrr": 0.0,
+     "ndcg": 0.0,
+     "latency_ms": 4.331148000005669
+    },
+    {
+     "id": "u08",
+     "recall": 0.0,
+     "precision": 0.0,
+     "mrr": 0.0,
+     "ndcg": 0.0,
+     "latency_ms": 3.71854699999119
+    },
+    {
+     "id": "u09",
+     "recall": 0.0,
+     "precision": 0.0,
+     "mrr": 0.0,
+     "ndcg": 0.0,
+     "latency_ms": 4.2338639999996985
+    },
+    {
+     "id": "u10",
+     "recall": 1.0,
+     "precision": 0.125,
+     "mrr": 1.0,
+     "ndcg": 1.0,
+     "latency_ms": 5.087767000006238
+    },
+    {
+     "id": "u11",
+     "recall": 1.0,
+     "precision": 0.125,
+     "mrr": 0.5,
+     "ndcg": 0.6309297535714575,
+     "latency_ms": 10.117706999992038
+    },
+    {
+     "id": "u12",
+     "recall": 0.0,
+     "precision": 0.0,
+     "mrr": 0.0,
+     "ndcg": 0.0,
+     "latency_ms": 8.97650599999622
+    },
+    {
+     "id": "u13",
+     "recall": 1.0,
+     "precision": 0.25,
+     "mrr": 1.0,
+     "ndcg": 0.9197207891481876,
+     "latency_ms": 6.635846999998307
+    },
+    {
+     "id": "u14",
+     "recall": 0.0,
+     "precision": 0.0,
+     "mrr": 0.0,
+     "ndcg": 0.0,
+     "latency_ms": 8.7149800000077
+    },
+    {
+     "id": "u15",
+     "recall": 1.0,
+     "precision": 0.125,
+     "mrr": 0.5,
+     "ndcg": 0.6309297535714575,
+     "latency_ms": 7.0357240000049615
+    },
+    {
+     "id": "u16",
+     "recall": 1.0,
+     "precision": 0.25,
+     "mrr": 0.5,
+     "ndcg": 0.5802792108518124,
+     "latency_ms": 6.666014999993308
+    },
+    {
+     "id": "u17",
+     "recall": 1.0,
+     "precision": 0.125,
+     "mrr": 0.16666666666666666,
+     "ndcg": 0.3562071871080222,
+     "latency_ms": 6.437151000000085
+    },
+    {
+     "id": "u18",
+     "recall": 0.0,
+     "precision": 0.0,
+     "mrr": 0.0,
+     "ndcg": 0.0,
+     "latency_ms": 8.468272000001775
+    }
+   ]
+  },
+  "hybrid": {
+   "mean": {
+    "recall": 0.6666666666666666,
+    "precision": 0.1111111111111111,
+    "mrr": 0.4575396825396825,
+    "ndcg": 0.49692397038163005,
+    "latency_ms": 69.06894733332949
+   },
+   "questions": [
+    {
+     "id": "u01",
+     "recall": 1.0,
+     "precision": 0.125,
+     "mrr": 1.0,
+     "ndcg": 1.0,
+     "latency_ms": 70.27262299999393
+    },
+    {
+     "id": "u02",
+     "recall": 0.5,
+     "precision": 0.125,
+     "mrr": 0.5,
+     "ndcg": 0.38685280723454163,
+     "latency_ms": 51.96053400000267
+    },
+    {
+     "id": "u03",
+     "recall": 1.0,
+     "precision": 0.125,
+     "mrr": 1.0,
+     "ndcg": 1.0,
+     "latency_ms": 70.05533699999944
+    },
+    {
+     "id": "u04",
+     "recall": 1.0,
+     "precision": 0.125,
+     "mrr": 1.0,
+     "ndcg": 1.0,
+     "latency_ms": 66.90488799999628
+    },
+    {
+     "id": "u05",
+     "recall": 0.5,
+     "precision": 0.125,
+     "mrr": 0.3333333333333333,
+     "ndcg": 0.3065735963827292,
+     "latency_ms": 72.72513799999558
+    },
+    {
+     "id": "u06",
+     "recall": 0.0,
+     "precision": 0.0,
+     "mrr": 0.0,
+     "ndcg": 0.0,
+     "latency_ms": 72.88378399999829
+    },
+    {
+     "id": "u07",
+     "recall": 0.5,
+     "precision": 0.125,
+     "mrr": 0.14285714285714285,
+     "ndcg": 0.20438239758848611,
+     "latency_ms": 70.81036299999255
+    },
+    {
+     "id": "u08",
+     "recall": 0.0,
+     "precision": 0.0,
+     "mrr": 0.0,
+     "ndcg": 0.0,
+     "latency_ms": 67.83322999999086
+    },
+    {
+     "id": "u09",
+     "recall": 1.0,
+     "precision": 0.125,
+     "mrr": 0.5,
+     "ndcg": 0.6309297535714575,
+     "latency_ms": 71.65628199999219
+    },
+    {
+     "id": "u10",
+     "recall": 1.0,
+     "precision": 0.125,
+     "mrr": 1.0,
+     "ndcg": 1.0,
+     "latency_ms": 67.49018399999329
+    },
+    {
+     "id": "u11",
+     "recall": 1.0,
+     "precision": 0.125,
+     "mrr": 1.0,
+     "ndcg": 1.0,
+     "latency_ms": 69.8939969999941
+    },
+    {
+     "id": "u12",
+     "recall": 0.0,
+     "precision": 0.0,
+     "mrr": 0.0,
+     "ndcg": 0.0,
+     "latency_ms": 74.86758699999996
+    },
+    {
+     "id": "u13",
+     "recall": 1.0,
+     "precision": 0.25,
+     "mrr": 1.0,
+     "ndcg": 1.0,
+     "latency_ms": 67.61938999999018
+    },
+    {
+     "id": "u14",
+     "recall": 0.5,
+     "precision": 0.125,
+     "mrr": 0.14285714285714285,
+     "ndcg": 0.20438239758848611,
+     "latency_ms": 67.69589699999301
+    },
+    {
+     "id": "u15",
+     "recall": 1.0,
+     "precision": 0.125,
+     "mrr": 0.2,
+     "ndcg": 0.38685280723454163,
+     "latency_ms": 72.69737100000384
+    },
+    {
+     "id": "u16",
+     "recall": 1.0,
+     "precision": 0.25,
+     "mrr": 0.25,
+     "ndcg": 0.46845052016107697,
+     "latency_ms": 68.59361300000444
+    },
+    {
+     "id": "u17",
+     "recall": 0.0,
+     "precision": 0.0,
+     "mrr": 0.0,
+     "ndcg": 0.0,
+     "latency_ms": 71.31929499999501
+    },
+    {
+     "id": "u18",
+     "recall": 1.0,
+     "precision": 0.125,
+     "mrr": 0.16666666666666666,
+     "ndcg": 0.3562071871080222,
+     "latency_ms": 67.96153899999524
+    }
+   ]
+  },
+  "hybrid_rerank": {
+   "mean": {
+    "recall": 0.6111111111111112,
+    "precision": 0.10416666666666667,
+    "mrr": 0.35105820105820107,
+    "ndcg": 0.40689452272098103,
+    "latency_ms": 1891.6303685555565
+   },
+   "questions": [
+    {
+     "id": "u01",
+     "recall": 1.0,
+     "precision": 0.125,
+     "mrr": 0.5,
+     "ndcg": 0.6309297535714575,
+     "latency_ms": 1559.0300559999973
+    },
+    {
+     "id": "u02",
+     "recall": 0.5,
+     "precision": 0.125,
+     "mrr": 0.25,
+     "ndcg": 0.2640681225725909,
+     "latency_ms": 2312.625103000002
+    },
+    {
+     "id": "u03",
+     "recall": 1.0,
+     "precision": 0.125,
+     "mrr": 0.5,
+     "ndcg": 0.6309297535714575,
+     "latency_ms": 1788.6531679999962
+    },
+    {
+     "id": "u04",
+     "recall": 1.0,
+     "precision": 0.125,
+     "mrr": 1.0,
+     "ndcg": 1.0,
+     "latency_ms": 1850.275358999994
+    },
+    {
+     "id": "u05",
+     "recall": 1.0,
+     "precision": 0.25,
+     "mrr": 0.25,
+     "ndcg": 0.45749452618986164,
+     "latency_ms": 1722.0321800000136
+    },
+    {
+     "id": "u06",
+     "recall": 0.0,
+     "precision": 0.0,
+     "mrr": 0.0,
+     "ndcg": 0.0,
+     "latency_ms": 1588.2988669999918
+    },
+    {
+     "id": "u07",
+     "recall": 0.5,
+     "precision": 0.125,
+     "mrr": 0.16666666666666666,
+     "ndcg": 0.21840743681816419,
+     "latency_ms": 1642.5075880000009
+    },
+    {
+     "id": "u08",
+     "recall": 0.0,
+     "precision": 0.0,
+     "mrr": 0.0,
+     "ndcg": 0.0,
+     "latency_ms": 1968.3901300000173
+    },
+    {
+     "id": "u09",
+     "recall": 0.0,
+     "precision": 0.0,
+     "mrr": 0.0,
+     "ndcg": 0.0,
+     "latency_ms": 1143.388619999996
+    },
+    {
+     "id": "u10",
+     "recall": 1.0,
+     "precision": 0.125,
+     "mrr": 1.0,
+     "ndcg": 1.0,
+     "latency_ms": 1503.5746590000088
+    },
+    {
+     "id": "u11",
+     "recall": 1.0,
+     "precision": 0.125,
+     "mrr": 1.0,
+     "ndcg": 1.0,
+     "latency_ms": 1481.696282999991
+    },
+    {
+     "id": "u12",
+     "recall": 0.0,
+     "precision": 0.0,
+     "mrr": 0.0,
+     "ndcg": 0.0,
+     "latency_ms": 1802.4549769999965
+    },
+    {
+     "id": "u13",
+     "recall": 1.0,
+     "precision": 0.25,
+     "mrr": 1.0,
+     "ndcg": 1.0,
+     "latency_ms": 1752.0265189999975
+    },
+    {
+     "id": "u14",
+     "recall": 0.5,
+     "precision": 0.125,
+     "mrr": 0.16666666666666666,
+     "ndcg": 0.21840743681816419,
+     "latency_ms": 1699.2625780000026
+    },
+    {
+     "id": "u15",
+     "recall": 1.0,
+     "precision": 0.125,
+     "mrr": 0.14285714285714285,
+     "ndcg": 0.3333333333333333,
+     "latency_ms": 2696.7807030000017
+    },
+    {
+     "id": "u16",
+     "recall": 0.5,
+     "precision": 0.125,
+     "mrr": 0.2,
+     "ndcg": 0.23719771276929622,
+     "latency_ms": 2654.2710109999916
+    },
+    {
+     "id": "u17",
+     "recall": 0.0,
+     "precision": 0.0,
+     "mrr": 0.0,
+     "ndcg": 0.0,
+     "latency_ms": 2928.7331710000044
+    },
+    {
+     "id": "u18",
+     "recall": 1.0,
+     "precision": 0.125,
+     "mrr": 0.14285714285714285,
+     "ndcg": 0.3333333333333333,
+     "latency_ms": 1955.3456620000134
+    }
+   ]
+  },
+  "dense_rerank": {
+   "mean": {
+    "recall": 0.6666666666666666,
+    "precision": 0.1111111111111111,
+    "mrr": 0.37777777777777777,
+    "ndcg": 0.4377418804907351,
+    "latency_ms": 2218.462584555553
+   },
+   "questions": [
+    {
+     "id": "u01",
+     "recall": 1.0,
+     "precision": 0.125,
+     "mrr": 0.5,
+     "ndcg": 0.6309297535714575,
+     "latency_ms": 1930.1706630000126
+    },
+    {
+     "id": "u02",
+     "recall": 0.5,
+     "precision": 0.125,
+     "mrr": 0.25,
+     "ndcg": 0.2640681225725909,
+     "latency_ms": 2778.9242830000094
+    },
+    {
+     "id": "u03",
+     "recall": 1.0,
+     "precision": 0.125,
+     "mrr": 0.5,
+     "ndcg": 0.6309297535714575,
+     "latency_ms": 1850.4763189999949
+    },
+    {
+     "id": "u04",
+     "recall": 1.0,
+     "precision": 0.125,
+     "mrr": 1.0,
+     "ndcg": 1.0,
+     "latency_ms": 2047.7937150000116
+    },
+    {
+     "id": "u05",
+     "recall": 1.0,
+     "precision": 0.25,
+     "mrr": 0.5,
+     "ndcg": 0.6240505200038379,
+     "latency_ms": 2750.445762999988
+    },
+    {
+     "id": "u06",
+     "recall": 0.0,
+     "precision": 0.0,
+     "mrr": 0.0,
+     "ndcg": 0.0,
+     "latency_ms": 2161.2654559999955
+    },
+    {
+     "id": "u07",
+     "recall": 0.5,
+     "precision": 0.125,
+     "mrr": 0.2,
+     "ndcg": 0.23719771276929622,
+     "latency_ms": 1924.0812849999998
+    },
+    {
+     "id": "u08",
+     "recall": 0.0,
+     "precision": 0.0,
+     "mrr": 0.0,
+     "ndcg": 0.0,
+     "latency_ms": 2216.195663999997
+    },
+    {
+     "id": "u09",
+     "recall": 1.0,
+     "precision": 0.125,
+     "mrr": 0.125,
+     "ndcg": 0.31546487678572877,
+     "latency_ms": 1486.9466150000221
+    },
+    {
+     "id": "u10",
+     "recall": 1.0,
+     "precision": 0.125,
+     "mrr": 1.0,
+     "ndcg": 1.0,
+     "latency_ms": 1937.9056719999994
+    },
+    {
+     "id": "u11",
+     "recall": 1.0,
+     "precision": 0.125,
+     "mrr": 1.0,
+     "ndcg": 1.0,
+     "latency_ms": 1534.9610289999873
+    },
+    {
+     "id": "u12",
+     "recall": 0.0,
+     "precision": 0.0,
+     "mrr": 0.0,
+     "ndcg": 0.0,
+     "latency_ms": 1587.9797949999954
+    },
+    {
+     "id": "u13",
+     "recall": 1.0,
+     "precision": 0.25,
+     "mrr": 1.0,
+     "ndcg": 1.0,
+     "latency_ms": 1970.5357320000019
+    },
+    {
+     "id": "u14",
+     "recall": 0.5,
+     "precision": 0.125,
+     "mrr": 0.2,
+     "ndcg": 0.23719771276929622,
+     "latency_ms": 2177.316191999978
+    },
+    {
+     "id": "u15",
+     "recall": 1.0,
+     "precision": 0.125,
+     "mrr": 0.125,
+     "ndcg": 0.31546487678572877,
+     "latency_ms": 2907.2603379999864
+    },
+    {
+     "id": "u16",
+     "recall": 0.5,
+     "precision": 0.125,
+     "mrr": 0.2,
+     "ndcg": 0.23719771276929622,
+     "latency_ms": 3115.381422000013
+    },
+    {
+     "id": "u17",
+     "recall": 0.0,
+     "precision": 0.0,
+     "mrr": 0.0,
+     "ndcg": 0.0,
+     "latency_ms": 3261.313984999987
+    },
+    {
+     "id": "u18",
+     "recall": 1.0,
+     "precision": 0.125,
+     "mrr": 0.2,
+     "ndcg": 0.38685280723454163,
+     "latency_ms": 2293.372593999976
+    }
+   ]
+  },
+  "dense_notests": {
+   "mean": {
+    "recall": 0.7777777777777778,
+    "precision": 0.13194444444444445,
+    "mrr": 0.6990740740740741,
+    "ndcg": 0.7017886438285191,
+    "latency_ms": 71.70471844444155
+   },
+   "questions": [
+    {
+     "id": "u01",
+     "recall": 1.0,
+     "precision": 0.125,
+     "mrr": 1.0,
+     "ndcg": 1.0,
+     "latency_ms": 76.54607699998905
+    },
+    {
+     "id": "u02",
+     "recall": 1.0,
+     "precision": 0.25,
+     "mrr": 1.0,
+     "ndcg": 0.8503449055347546,
+     "latency_ms": 78.669753000014
+    },
+    {
+     "id": "u03",
+     "recall": 1.0,
+     "precision": 0.125,
+     "mrr": 1.0,
+     "ndcg": 1.0,
+     "latency_ms": 69.59474300001034
+    },
+    {
+     "id": "u04",
+     "recall": 1.0,
+     "precision": 0.125,
+     "mrr": 1.0,
+     "ndcg": 1.0,
+     "latency_ms": 45.884636000010914
+    },
+    {
+     "id": "u05",
+     "recall": 1.0,
+     "precision": 0.25,
+     "mrr": 1.0,
+     "ndcg": 1.0,
+     "latency_ms": 72.77917799999045
+    },
+    {
+     "id": "u06",
+     "recall": 0.0,
+     "precision": 0.0,
+     "mrr": 0.0,
+     "ndcg": 0.0,
+     "latency_ms": 76.20725999998967
+    },
+    {
+     "id": "u07",
+     "recall": 0.5,
+     "precision": 0.125,
+     "mrr": 0.25,
+     "ndcg": 0.2640681225725909,
+     "latency_ms": 72.56031200000734
+    },
+    {
+     "id": "u08",
+     "recall": 1.0,
+     "precision": 0.125,
+     "mrr": 1.0,
+     "ndcg": 1.0,
+     "latency_ms": 42.27328199999647
+    },
+    {
+     "id": "u09",
+     "recall": 1.0,
+     "precision": 0.125,
+     "mrr": 0.5,
+     "ndcg": 0.6309297535714575,
+     "latency_ms": 76.96320200000173
+    },
+    {
+     "id": "u10",
+     "recall": 1.0,
+     "precision": 0.125,
+     "mrr": 1.0,
+     "ndcg": 1.0,
+     "latency_ms": 71.13147600000502
+    },
+    {
+     "id": "u11",
+     "recall": 1.0,
+     "precision": 0.125,
+     "mrr": 1.0,
+     "ndcg": 1.0,
+     "latency_ms": 78.02731800001084
+    },
+    {
+     "id": "u12",
+     "recall": 0.0,
+     "precision": 0.0,
+     "mrr": 0.0,
+     "ndcg": 0.0,
+     "latency_ms": 83.17950699998278
+    },
+    {
+     "id": "u13",
+     "recall": 1.0,
+     "precision": 0.25,
+     "mrr": 1.0,
+     "ndcg": 1.0,
+     "latency_ms": 71.19792099999245
+    },
+    {
+     "id": "u14",
+     "recall": 1.0,
+     "precision": 0.25,
+     "mrr": 1.0,
+     "ndcg": 1.0,
+     "latency_ms": 75.96380999999042
+    },
+    {
+     "id": "u15",
+     "recall": 1.0,
+     "precision": 0.125,
+     "mrr": 0.3333333333333333,
+     "ndcg": 0.5,
+     "latency_ms": 75.99348099998338
+    },
+    {
+     "id": "u16",
+     "recall": 0.5,
+     "precision": 0.125,
+     "mrr": 0.5,
+     "ndcg": 0.38685280723454163,
+     "latency_ms": 76.66743000001475
+    },
+    {
+     "id": "u17",
+     "recall": 0.0,
+     "precision": 0.0,
+     "mrr": 0.0,
+     "ndcg": 0.0,
+     "latency_ms": 71.15937799997596
+    },
+    {
+     "id": "u18",
+     "recall": 1.0,
+     "precision": 0.125,
+     "mrr": 1.0,
+     "ndcg": 1.0,
+     "latency_ms": 75.88616799998249
+    }
+   ]
+  },
+  "bm25_notests": {
+   "mean": {
+    "recall": 0.4444444444444444,
+    "precision": 0.06944444444444445,
+    "mrr": 0.30092592592592593,
+    "ndcg": 0.3214440906570257,
+    "latency_ms": 9.480016555561596
+   },
+   "questions": [
+    {
+     "id": "u01",
+     "recall": 1.0,
+     "precision": 0.125,
+     "mrr": 0.5,
+     "ndcg": 0.6309297535714575,
+     "latency_ms": 9.52893799998833
+    },
+    {
+     "id": "u02",
+     "recall": 0.0,
+     "precision": 0.0,
+     "mrr": 0.0,
+     "ndcg": 0.0,
+     "latency_ms": 10.160505000015974
+    },
+    {
+     "id": "u03",
+     "recall": 0.0,
+     "precision": 0.0,
+     "mrr": 0.0,
+     "ndcg": 0.0,
+     "latency_ms": 10.951376000008395
+    },
+    {
+     "id": "u04",
+     "recall": 1.0,
+     "precision": 0.125,
+     "mrr": 0.25,
+     "ndcg": 0.43067655807339306,
+     "latency_ms": 11.728583999996545
+    },
+    {
+     "id": "u05",
+     "recall": 0.0,
+     "precision": 0.0,
+     "mrr": 0.0,
+     "ndcg": 0.0,
+     "latency_ms": 10.20018600002004
+    },
+    {
+     "id": "u06",
+     "recall": 0.0,
+     "precision": 0.0,
+     "mrr": 0.0,
+     "ndcg": 0.0,
+     "latency_ms": 10.26204400000097
+    },
+    {
+     "id": "u07",
+     "recall": 0.0,
+     "precision": 0.0,
+     "mrr": 0.0,
+     "ndcg": 0.0,
+     "latency_ms": 8.54221200000893
+    },
+    {
+     "id": "u08",
+     "recall": 0.0,
+     "precision": 0.0,
+     "mrr": 0.0,
+     "ndcg": 0.0,
+     "latency_ms": 10.322193000007474
+    },
+    {
+     "id": "u09",
+     "recall": 0.0,
+     "precision": 0.0,
+     "mrr": 0.0,
+     "ndcg": 0.0,
+     "latency_ms": 8.61487500000635
+    },
+    {
+     "id": "u10",
+     "recall": 1.0,
+     "precision": 0.125,
+     "mrr": 1.0,
+     "ndcg": 1.0,
+     "latency_ms": 8.585390000007465
+    },
+    {
+     "id": "u11",
+     "recall": 1.0,
+     "precision": 0.125,
+     "mrr": 0.5,
+     "ndcg": 0.6309297535714575,
+     "latency_ms": 9.42315800000415
+    },
+    {
+     "id": "u12",
+     "recall": 0.0,
+     "precision": 0.0,
+     "mrr": 0.0,
+     "ndcg": 0.0,
+     "latency_ms": 8.938458000017135
+    },
+    {
+     "id": "u13",
+     "recall": 1.0,
+     "precision": 0.25,
+     "mrr": 1.0,
+     "ndcg": 0.9197207891481876,
+     "latency_ms": 9.126743999985365
+    },
+    {
+     "id": "u14",
+     "recall": 0.0,
+     "precision": 0.0,
+     "mrr": 0.0,
+     "ndcg": 0.0,
+     "latency_ms": 8.187061000000995
+    },
+    {
+     "id": "u15",
+     "recall": 1.0,
+     "precision": 0.125,
+     "mrr": 1.0,
+     "ndcg": 1.0,
+     "latency_ms": 9.68662600001835
+    },
+    {
+     "id": "u16",
+     "recall": 1.0,
+     "precision": 0.25,
+     "mrr": 1.0,
+     "ndcg": 0.8175295903539445,
+     "latency_ms": 8.412557000013976
+    },
+    {
+     "id": "u17",
+     "recall": 1.0,
+     "precision": 0.125,
+     "mrr": 0.16666666666666666,
+     "ndcg": 0.3562071871080222,
+     "latency_ms": 9.343109000013783
+    },
+    {
+     "id": "u18",
+     "recall": 0.0,
+     "precision": 0.0,
+     "mrr": 0.0,
+     "ndcg": 0.0,
+     "latency_ms": 8.62628199999449
+    }
+   ]
+  },
+  "hybrid_notests": {
+   "mean": {
+    "recall": 0.6111111111111112,
+    "precision": 0.09722222222222222,
+    "mrr": 0.5138888888888888,
+    "ndcg": 0.5270129364400593,
+    "latency_ms": 39.4319466111123
+   },
+   "questions": [
+    {
+     "id": "u01",
+     "recall": 1.0,
+     "precision": 0.125,
+     "mrr": 1.0,
+     "ndcg": 1.0,
+     "latency_ms": 39.737983999998505
+    },
+    {
+     "id": "u02",
+     "recall": 0.5,
+     "precision": 0.125,
+     "mrr": 0.5,
+     "ndcg": 0.38685280723454163,
+     "latency_ms": 41.03950900000086
+    },
+    {
+     "id": "u03",
+     "recall": 1.0,
+     "precision": 0.125,
+     "mrr": 1.0,
+     "ndcg": 1.0,
+     "latency_ms": 37.039370000002236
+    },
+    {
+     "id": "u04",
+     "recall": 1.0,
+     "precision": 0.125,
+     "mrr": 1.0,
+     "ndcg": 1.0,
+     "latency_ms": 37.68886100002078
+    },
+    {
+     "id": "u05",
+     "recall": 0.5,
+     "precision": 0.125,
+     "mrr": 0.5,
+     "ndcg": 0.38685280723454163,
+     "latency_ms": 38.48159399998963
+    },
+    {
+     "id": "u06",
+     "recall": 0.0,
+     "precision": 0.0,
+     "mrr": 0.0,
+     "ndcg": 0.0,
+     "latency_ms": 40.12256699999739
+    },
+    {
+     "id": "u07",
+     "recall": 0.0,
+     "precision": 0.0,
+     "mrr": 0.0,
+     "ndcg": 0.0,
+     "latency_ms": 42.07218700000226
+    },
+    {
+     "id": "u08",
+     "recall": 1.0,
+     "precision": 0.125,
+     "mrr": 0.25,
+     "ndcg": 0.43067655807339306,
+     "latency_ms": 35.66725999999676
+    },
+    {
+     "id": "u09",
+     "recall": 1.0,
+     "precision": 0.125,
+     "mrr": 0.5,
+     "ndcg": 0.6309297535714575,
+     "latency_ms": 38.69836100000157
+    },
+    {
+     "id": "u10",
+     "recall": 1.0,
+     "precision": 0.125,
+     "mrr": 1.0,
+     "ndcg": 1.0,
+     "latency_ms": 36.10743499999103
+    },
+    {
+     "id": "u11",
+     "recall": 1.0,
+     "precision": 0.125,
+     "mrr": 1.0,
+     "ndcg": 1.0,
+     "latency_ms": 37.06688200000485
+    },
+    {
+     "id": "u12",
+     "recall": 0.0,
+     "precision": 0.0,
+     "mrr": 0.0,
+     "ndcg": 0.0,
+     "latency_ms": 35.92592300000774
+    },
+    {
+     "id": "u13",
+     "recall": 1.0,
+     "precision": 0.25,
+     "mrr": 1.0,
+     "ndcg": 1.0,
+     "latency_ms": 37.76944000000526
+    },
+    {
+     "id": "u14",
+     "recall": 0.0,
+     "precision": 0.0,
+     "mrr": 0.0,
+     "ndcg": 0.0,
+     "latency_ms": 42.168328000002475
+    },
+    {
+     "id": "u15",
+     "recall": 1.0,
+     "precision": 0.125,
+     "mrr": 1.0,
+     "ndcg": 1.0,
+     "latency_ms": 42.7951549999932
+    },
+    {
+     "id": "u16",
+     "recall": 1.0,
+     "precision": 0.25,
+     "mrr": 0.5,
+     "ndcg": 0.6509209298071326,
+     "latency_ms": 43.19707600001266
+    },
+    {
+     "id": "u17",
+     "recall": 0.0,
+     "precision": 0.0,
+     "mrr": 0.0,
+     "ndcg": 0.0,
+     "latency_ms": 40.09024900000213
+    },
+    {
+     "id": "u18",
+     "recall": 0.0,
+     "precision": 0.0,
+     "mrr": 0.0,
+     "ndcg": 0.0,
+     "latency_ms": 44.106857999992144
+    }
+   ]
+  },
+  "dense_rerank_notests": {
+   "mean": {
+    "recall": 0.6944444444444444,
+    "precision": 0.11805555555555555,
+    "mrr": 0.41997354497354494,
+    "ndcg": 0.4821285713275231,
+    "latency_ms": 1994.2512606111159
+   },
+   "questions": [
+    {
+     "id": "u01",
+     "recall": 1.0,
+     "precision": 0.125,
+     "mrr": 0.5,
+     "ndcg": 0.6309297535714575,
+     "latency_ms": 1565.190862999998
+    },
+    {
+     "id": "u02",
+     "recall": 0.5,
+     "precision": 0.125,
+     "mrr": 0.25,
+     "ndcg": 0.2640681225725909,
+     "latency_ms": 2569.108613999987
+    },
+    {
+     "id": "u03",
+     "recall": 1.0,
+     "precision": 0.125,
+     "mrr": 0.5,
+     "ndcg": 0.6309297535714575,
+     "latency_ms": 1727.0965459999843
+    },
+    {
+     "id": "u04",
+     "recall": 1.0,
+     "precision": 0.125,
+     "mrr": 1.0,
+     "ndcg": 1.0,
+     "latency_ms": 1801.9788790000177
+    },
+    {
+     "id": "u05",
+     "recall": 1.0,
+     "precision": 0.25,
+     "mrr": 0.5,
+     "ndcg": 0.6240505200038379,
+     "latency_ms": 2658.8119429999892
+    },
+    {
+     "id": "u06",
+     "recall": 0.0,
+     "precision": 0.0,
+     "mrr": 0.0,
+     "ndcg": 0.0,
+     "latency_ms": 1471.2957389999985
+    },
+    {
+     "id": "u07",
+     "recall": 0.5,
+     "precision": 0.125,
+     "mrr": 0.25,
+     "ndcg": 0.2640681225725909,
+     "latency_ms": 1422.9252220000035
+    },
+    {
+     "id": "u08",
+     "recall": 0.0,
+     "precision": 0.0,
+     "mrr": 0.0,
+     "ndcg": 0.0,
+     "latency_ms": 1869.4483900000023
+    },
+    {
+     "id": "u09",
+     "recall": 1.0,
+     "precision": 0.125,
+     "mrr": 0.14285714285714285,
+     "ndcg": 0.3333333333333333,
+     "latency_ms": 1189.4217190000234
+    },
+    {
+     "id": "u10",
+     "recall": 1.0,
+     "precision": 0.125,
+     "mrr": 1.0,
+     "ndcg": 1.0,
+     "latency_ms": 2031.8028799999865
+    },
+    {
+     "id": "u11",
+     "recall": 1.0,
+     "precision": 0.125,
+     "mrr": 1.0,
+     "ndcg": 1.0,
+     "latency_ms": 1716.8364290000113
+    },
+    {
+     "id": "u12",
+     "recall": 0.0,
+     "precision": 0.0,
+     "mrr": 0.0,
+     "ndcg": 0.0,
+     "latency_ms": 1511.5498760000037
+    },
+    {
+     "id": "u13",
+     "recall": 1.0,
+     "precision": 0.25,
+     "mrr": 1.0,
+     "ndcg": 1.0,
+     "latency_ms": 2356.5418610000106
+    },
+    {
+     "id": "u14",
+     "recall": 0.5,
+     "precision": 0.125,
+     "mrr": 0.16666666666666666,
+     "ndcg": 0.21840743681816419,
+     "latency_ms": 1801.9933360000095
+    },
+    {
+     "id": "u15",
+     "recall": 1.0,
+     "precision": 0.125,
+     "mrr": 0.25,
+     "ndcg": 0.43067655807339306,
+     "latency_ms": 2192.9724600000213
+    },
+    {
+     "id": "u16",
+     "recall": 1.0,
+     "precision": 0.25,
+     "mrr": 0.5,
+     "ndcg": 0.6509209298071326,
+     "latency_ms": 2598.6802350000175
+    },
+    {
+     "id": "u17",
+     "recall": 0.0,
+     "precision": 0.0,
+     "mrr": 0.0,
+     "ndcg": 0.0,
+     "latency_ms": 2854.283854000016
+    },
+    {
+     "id": "u18",
+     "recall": 1.0,
+     "precision": 0.125,
+     "mrr": 0.5,
+     "ndcg": 0.6309297535714575,
+     "latency_ms": 2556.5838450000056
+    }
+   ]
+  },
+  "graph_rerank_notests": {
+   "mean": {
+    "recall": 0.6944444444444444,
+    "precision": 0.11805555555555555,
+    "mrr": 0.41997354497354494,
+    "ndcg": 0.4821285713275231,
+    "latency_ms": 3182.2274718333338
+   },
+   "questions": [
+    {
+     "id": "u01",
+     "recall": 1.0,
+     "precision": 0.125,
+     "mrr": 0.5,
+     "ndcg": 0.6309297535714575,
+     "latency_ms": 1879.4435630000237
+    },
+    {
+     "id": "u02",
+     "recall": 0.5,
+     "precision": 0.125,
+     "mrr": 0.25,
+     "ndcg": 0.2640681225725909,
+     "latency_ms": 4776.156302000004
+    },
+    {
+     "id": "u03",
+     "recall": 1.0,
+     "precision": 0.125,
+     "mrr": 0.5,
+     "ndcg": 0.6309297535714575,
+     "latency_ms": 2651.718275999997
+    },
+    {
+     "id": "u04",
+     "recall": 1.0,
+     "precision": 0.125,
+     "mrr": 1.0,
+     "ndcg": 1.0,
+     "latency_ms": 3108.344658999982
+    },
+    {
+     "id": "u05",
+     "recall": 1.0,
+     "precision": 0.25,
+     "mrr": 0.5,
+     "ndcg": 0.6240505200038379,
+     "latency_ms": 3791.1905100000067
+    },
+    {
+     "id": "u06",
+     "recall": 0.0,
+     "precision": 0.0,
+     "mrr": 0.0,
+     "ndcg": 0.0,
+     "latency_ms": 1500.1190370000472
+    },
+    {
+     "id": "u07",
+     "recall": 0.5,
+     "precision": 0.125,
+     "mrr": 0.25,
+     "ndcg": 0.2640681225725909,
+     "latency_ms": 2739.5969880000166
+    },
+    {
+     "id": "u08",
+     "recall": 0.0,
+     "precision": 0.0,
+     "mrr": 0.0,
+     "ndcg": 0.0,
+     "latency_ms": 5145.919574000004
+    },
+    {
+     "id": "u09",
+     "recall": 1.0,
+     "precision": 0.125,
+     "mrr": 0.14285714285714285,
+     "ndcg": 0.3333333333333333,
+     "latency_ms": 1477.770200000009
+    },
+    {
+     "id": "u10",
+     "recall": 1.0,
+     "precision": 0.125,
+     "mrr": 1.0,
+     "ndcg": 1.0,
+     "latency_ms": 2144.3631309999773
+    },
+    {
+     "id": "u11",
+     "recall": 1.0,
+     "precision": 0.125,
+     "mrr": 1.0,
+     "ndcg": 1.0,
+     "latency_ms": 1757.2284519999926
+    },
+    {
+     "id": "u12",
+     "recall": 0.0,
+     "precision": 0.0,
+     "mrr": 0.0,
+     "ndcg": 0.0,
+     "latency_ms": 1739.6547359999772
+    },
+    {
+     "id": "u13",
+     "recall": 1.0,
+     "precision": 0.25,
+     "mrr": 1.0,
+     "ndcg": 1.0,
+     "latency_ms": 3648.371154000017
+    },
+    {
+     "id": "u14",
+     "recall": 0.5,
+     "precision": 0.125,
+     "mrr": 0.16666666666666666,
+     "ndcg": 0.21840743681816419,
+     "latency_ms": 2108.998974999963
+    },
+    {
+     "id": "u15",
+     "recall": 1.0,
+     "precision": 0.125,
+     "mrr": 0.25,
+     "ndcg": 0.43067655807339306,
+     "latency_ms": 4922.851540000011
+    },
+    {
+     "id": "u16",
+     "recall": 1.0,
+     "precision": 0.25,
+     "mrr": 0.5,
+     "ndcg": 0.6509209298071326,
+     "latency_ms": 4601.611548999983
+    },
+    {
+     "id": "u17",
+     "recall": 0.0,
+     "precision": 0.0,
+     "mrr": 0.0,
+     "ndcg": 0.0,
+     "latency_ms": 4309.125362999965
+    },
+    {
+     "id": "u18",
+     "recall": 1.0,
+     "precision": 0.125,
+     "mrr": 0.5,
+     "ndcg": 0.6309297535714575,
+     "latency_ms": 4977.63048400003
+    }
+   ]
+  }
+ }
+}

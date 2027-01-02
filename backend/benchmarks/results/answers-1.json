@@ -1,0 +1,3475 @@
+{
+ "summary": {
+  "questions": 40,
+  "answered_when_answerable": "32/36",
+  "abstained_when_unanswerable": "4/4",
+  "citations_on_gold_lines": "58/70",
+  "claims_rejected_by_validator": 0,
+  "mean_latency_s": 1.5
+ },
+ "rows": [
+  {
+   "id": "t01",
+   "question": "How is a password reset token generated, and how long is it valid?",
+   "gold": [
+    {
+     "path": "backend/app/utils.py",
+     "start": 105,
+     "end": 115,
+     "what": "generate_password_reset_token"
+    },
+    {
+     "path": "backend/app/core/config.py",
+     "start": 57,
+     "end": 57,
+     "what": "line 57"
+    }
+   ],
+   "seconds": 7.6692337369998995,
+   "answered": true,
+   "claims": [
+    {
+     "text": "A password reset token is generated as a JWT encoding the email (sub), expiration time (exp), and not-before time (nbf) using the project's SECRET_KEY and algorithm.",
+     "status": "confirmed",
+     "evidence": [
+      "E1"
+     ],
+     "how_to_check": null
+    },
+    {
+     "text": "The password reset token is valid for a duration defined by settings.EMAIL_RESET_TOKEN_EXPIRE_HOURS.",
+     "status": "confirmed",
+     "evidence": [
+      "E1"
+     ],
+     "how_to_check": null
+    }
+   ],
+   "rejected_claims": 0,
+   "missing": "",
+   "sources": {
+    "E1": {
+     "path": "backend/app/utils.py",
+     "start_line": 105,
+     "end_line": 115,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/utils.py#L105-L115"
+    },
+    "E2": {
+     "path": "backend/app/utils.py",
+     "start_line": 118,
+     "end_line": 125,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/utils.py#L118-L125"
+    },
+    "E3": {
+     "path": "backend/app/utils.py",
+     "start_line": 70,
+     "end_line": 84,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/utils.py#L70-L84"
+    },
+    "E4": {
+     "path": "backend/app/api/routes/login.py",
+     "start_line": 77,
+     "end_line": 97,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/api/routes/login.py#L77-L97"
+    },
+    "E5": {
+     "path": "frontend/src/routes/reset-password.tsx",
+     "start_line": 69,
+     "end_line": 118,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/routes/reset-password.tsx#L69-L118"
+    },
+    "E6": {
+     "path": "packages/react-email/emails/reset_password.tsx",
+     "start_line": 14,
+     "end_line": 47,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/packages/react-email/emails/reset_password.tsx#L14-L47"
+    },
+    "E7": {
+     "path": "frontend/src/routes/reset-password.tsx",
+     "start_line": 119,
+     "end_line": 166,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/routes/reset-password.tsx#L119-L166"
+    },
+    "E8": {
+     "path": "frontend/src/routes/reset-password.tsx",
+     "start_line": 48,
+     "end_line": 68,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/routes/reset-password.tsx#L48-L68"
+    }
+   },
+   "commit": "7578e890e346fad139e34ce8900fd6b72ef7ccb1",
+   "usage": {
+    "input_tokens": 2326,
+    "output_tokens": 160
+   }
+  },
+  {
+   "id": "t02",
+   "question": "How is a password reset token validated?",
+   "gold": [
+    {
+     "path": "backend/app/utils.py",
+     "start": 118,
+     "end": 125,
+     "what": "verify_password_reset_token"
+    }
+   ],
+   "seconds": 1.1256788850000703,
+   "answered": true,
+   "claims": [
+    {
+     "text": "Password reset tokens are verified by decoding the JWT using the secret key and algorithm, then returning the subject (email) or None if the token is invalid.",
+     "status": "confirmed",
+     "evidence": [
+      "E1"
+     ],
+     "how_to_check": null
+    },
+    {
+     "text": "The reset_password endpoint calls verify_password_reset_token with the provided token and raises an HTTPException if the email is not found or the user does not exist/is inactive.",
+     "status": "confirmed",
+     "evidence": [
+      "E2"
+     ],
+     "how_to_check": null
+    }
+   ],
+   "rejected_claims": 0,
+   "missing": "",
+   "sources": {
+    "E1": {
+     "path": "backend/app/utils.py",
+     "start_line": 118,
+     "end_line": 125,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/utils.py#L118-L125"
+    },
+    "E2": {
+     "path": "backend/app/api/routes/login.py",
+     "start_line": 77,
+     "end_line": 97,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/api/routes/login.py#L77-L97"
+    },
+    "E3": {
+     "path": "frontend/src/routes/reset-password.tsx",
+     "start_line": 69,
+     "end_line": 118,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/routes/reset-password.tsx#L69-L118"
+    },
+    "E4": {
+     "path": "frontend/src/routes/reset-password.tsx",
+     "start_line": 119,
+     "end_line": 166,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/routes/reset-password.tsx#L119-L166"
+    },
+    "E5": {
+     "path": "frontend/src/client/sdk.gen.ts",
+     "start_line": 72,
+     "end_line": 82,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/client/sdk.gen.ts#L72-L82"
+    },
+    "E6": {
+     "path": "backend/app/utils.py",
+     "start_line": 105,
+     "end_line": 115,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/utils.py#L105-L115"
+    },
+    "E7": {
+     "path": "frontend/src/routes/reset-password.tsx",
+     "start_line": 48,
+     "end_line": 68,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/routes/reset-password.tsx#L48-L68"
+    },
+    "E8": {
+     "path": "backend/app/core/security.py",
+     "start_line": 29,
+     "end_line": 32,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/core/security.py#L29-L32"
+    }
+   },
+   "commit": "7578e890e346fad139e34ce8900fd6b72ef7ccb1",
+   "usage": {
+    "input_tokens": 1974,
+    "output_tokens": 163
+   }
+  },
+  {
+   "id": "t03",
+   "question": "How are emails actually sent over SMTP?",
+   "gold": [
+    {
+     "path": "backend/app/utils.py",
+     "start": 34,
+     "end": 57,
+     "what": "send_email"
+    }
+   ],
+   "seconds": 3.959787545999916,
+   "answered": true,
+   "claims": [
+    {
+     "text": "Emails are sent using the emails library's message.Message object with configured SMTP options such as host, port, TLS, SSL, user, and password.",
+     "status": "confirmed",
+     "evidence": [
+      "E1"
+     ],
+     "how_to_check": null
+    }
+   ],
+   "rejected_claims": 0,
+   "missing": "",
+   "sources": {
+    "E1": {
+     "path": "backend/app/utils.py",
+     "start_line": 34,
+     "end_line": 57,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/utils.py#L34-L57"
+    },
+    "E2": {
+     "path": "backend/app/core/config.py",
+     "start_line": 59,
+     "end_line": 62,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/core/config.py#L59-L62"
+    },
+    "E3": {
+     "path": "backend/app/api/routes/utils.py",
+     "start_line": 11,
+     "end_line": 26,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/api/routes/utils.py#L11-L26"
+    },
+    "E4": {
+     "path": "backend/app/core/config.py",
+     "start_line": 41,
+     "end_line": 50,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/core/config.py#L41-L50"
+    },
+    "E5": {
+     "path": "backend/app/models.py",
+     "start_line": 10,
+     "end_line": 53,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/models.py#L10-L53"
+    },
+    "E6": {
+     "path": "backend/app/api/routes/utils.py",
+     "start_line": 1,
+     "end_line": 10,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/api/routes/utils.py#L1-L10"
+    },
+    "E7": {
+     "path": "backend/app/core/config.py",
+     "start_line": 51,
+     "end_line": 55,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/core/config.py#L51-L55"
+    },
+    "E8": {
+     "path": "backend/app/api/routes/users.py",
+     "start_line": 1,
+     "end_line": 31,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/api/routes/users.py#L1-L31"
+    }
+   },
+   "commit": "7578e890e346fad139e34ce8900fd6b72ef7ccb1",
+   "usage": {
+    "input_tokens": 1948,
+    "output_tokens": 92
+   }
+  },
+  {
+   "id": "t04",
+   "question": "Who is allowed to delete an item?",
+   "gold": [
+    {
+     "path": "backend/app/api/routes/items.py",
+     "start": 99,
+     "end": 113,
+     "what": "delete_item"
+    }
+   ],
+   "seconds": 1.0030151229999547,
+   "answered": true,
+   "claims": [
+    {
+     "text": "A user is allowed to delete an item if they are a superuser or the owner of the item.",
+     "status": "confirmed",
+     "evidence": [
+      "E1"
+     ],
+     "how_to_check": null
+    }
+   ],
+   "rejected_claims": 0,
+   "missing": "",
+   "sources": {
+    "E1": {
+     "path": "backend/app/api/routes/items.py",
+     "start_line": 99,
+     "end_line": 113,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/api/routes/items.py#L99-L113"
+    },
+    "E2": {
+     "path": "frontend/src/client/sdk.gen.ts",
+     "start_line": 325,
+     "end_line": 332,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/client/sdk.gen.ts#L325-L332"
+    },
+    "E3": {
+     "path": "frontend/src/components/Items/DeleteItem.tsx",
+     "start_line": 27,
+     "end_line": 75,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/components/Items/DeleteItem.tsx#L27-L75"
+    },
+    "E4": {
+     "path": "frontend/src/client/sdk.gen.ts",
+     "start_line": 319,
+     "end_line": 324,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/client/sdk.gen.ts#L319-L324"
+    },
+    "E5": {
+     "path": "frontend/src/components/Items/DeleteItem.tsx",
+     "start_line": 76,
+     "end_line": 92,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/components/Items/DeleteItem.tsx#L76-L92"
+    },
+    "E6": {
+     "path": "frontend/src/components/Admin/DeleteUser.tsx",
+     "start_line": 27,
+     "end_line": 74,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/components/Admin/DeleteUser.tsx#L27-L74"
+    },
+    "E7": {
+     "path": "frontend/src/client/types.gen.ts",
+     "start_line": 834,
+     "end_line": 844,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/client/types.gen.ts#L834-L844"
+    },
+    "E8": {
+     "path": "frontend/src/components/Admin/DeleteUser.tsx",
+     "start_line": 75,
+     "end_line": 93,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/components/Admin/DeleteUser.tsx#L75-L93"
+    }
+   },
+   "commit": "7578e890e346fad139e34ce8900fd6b72ef7ccb1",
+   "usage": {
+    "input_tokens": 1892,
+    "output_tokens": 81
+   }
+  },
+  {
+   "id": "t05",
+   "question": "How does the item list differ between superusers and normal users?",
+   "gold": [
+    {
+     "path": "backend/app/api/routes/items.py",
+     "start": 13,
+     "end": 45,
+     "what": "read_items"
+    }
+   ],
+   "seconds": 1.9871642389999806,
+   "answered": true,
+   "claims": [
+    {
+     "text": "When retrieving the item list via read_items, superusers retrieve all items in the database without any owner filter.",
+     "status": "confirmed",
+     "evidence": [
+      "E1"
+     ],
+     "how_to_check": "Examine backend/app/api/routes/items.py where current_user.is_superuser branches to a query selecting all Item records."
+    },
+    {
+     "text": "Normal users retrieve only the items where the owner_id matches their own user ID.",
+     "status": "confirmed",
+     "evidence": [
+      "E1"
+     ],
+     "how_to_check": "Examine backend/app/api/routes/items.py under the else branch of current_user.is_superuser."
+    }
+   ],
+   "rejected_claims": 0,
+   "missing": "",
+   "sources": {
+    "E1": {
+     "path": "backend/app/api/routes/items.py",
+     "start_line": 13,
+     "end_line": 45,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/api/routes/items.py#L13-L45"
+    },
+    "E2": {
+     "path": "backend/app/api/routes/items.py",
+     "start_line": 48,
+     "end_line": 58,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/api/routes/items.py#L48-L58"
+    },
+    "E3": {
+     "path": "backend/app/api/routes/users.py",
+     "start_line": 1,
+     "end_line": 31,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/api/routes/users.py#L1-L31"
+    },
+    "E4": {
+     "path": "backend/app/api/routes/users.py",
+     "start_line": 32,
+     "end_line": 51,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/api/routes/users.py#L32-L51"
+    },
+    "E5": {
+     "path": "backend/app/api/routes/items.py",
+     "start_line": 75,
+     "end_line": 96,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/api/routes/items.py#L75-L96"
+    },
+    "E6": {
+     "path": "frontend/src/client/types.gen.ts",
+     "start_line": 471,
+     "end_line": 485,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/client/types.gen.ts#L471-L485"
+    },
+    "E7": {
+     "path": "backend/app/models.py",
+     "start_line": 10,
+     "end_line": 53,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/models.py#L10-L53"
+    },
+    "E8": {
+     "path": "frontend/src/components/Admin/EditUser.tsx",
+     "start_line": 59,
+     "end_line": 108,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/components/Admin/EditUser.tsx#L59-L108"
+    }
+   },
+   "commit": "7578e890e346fad139e34ce8900fd6b72ef7ccb1",
+   "usage": {
+    "input_tokens": 2673,
+    "output_tokens": 211
+   }
+  },
+  {
+   "id": "t06",
+   "question": "What happens to a user's items when a superuser deletes that user?",
+   "gold": [
+    {
+     "path": "backend/app/api/routes/users.py",
+     "start": 214,
+     "end": 232,
+     "what": "delete_user"
+    }
+   ],
+   "seconds": 1.3535629140000083,
+   "answered": true,
+   "claims": [
+    {
+     "text": "When a superuser deletes a user via the delete_user endpoint, a delete statement removes all items owned by that user ID from the session.",
+     "status": "confirmed",
+     "evidence": [
+      "E1"
+     ],
+     "how_to_check": null
+    },
+    {
+     "text": "The frontend delete user dialog also states that all items associated with the user will be permanently deleted.",
+     "status": "confirmed",
+     "evidence": [
+      "E3"
+     ],
+     "how_to_check": null
+    }
+   ],
+   "rejected_claims": 0,
+   "missing": "",
+   "sources": {
+    "E1": {
+     "path": "backend/app/api/routes/users.py",
+     "start_line": 214,
+     "end_line": 232,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/api/routes/users.py#L214-L232"
+    },
+    "E2": {
+     "path": "backend/app/api/routes/items.py",
+     "start_line": 99,
+     "end_line": 113,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/api/routes/items.py#L99-L113"
+    },
+    "E3": {
+     "path": "frontend/src/components/Admin/DeleteUser.tsx",
+     "start_line": 27,
+     "end_line": 74,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/components/Admin/DeleteUser.tsx#L27-L74"
+    },
+    "E4": {
+     "path": "backend/app/api/routes/users.py",
+     "start_line": 132,
+     "end_line": 143,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/api/routes/users.py#L132-L143"
+    },
+    "E5": {
+     "path": "frontend/src/components/Items/DeleteItem.tsx",
+     "start_line": 27,
+     "end_line": 75,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/components/Items/DeleteItem.tsx#L27-L75"
+    },
+    "E6": {
+     "path": "frontend/src/client/sdk.gen.ts",
+     "start_line": 218,
+     "end_line": 225,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/client/sdk.gen.ts#L218-L225"
+    },
+    "E7": {
+     "path": "backend/app/api/routes/items.py",
+     "start_line": 13,
+     "end_line": 45,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/api/routes/items.py#L13-L45"
+    },
+    "E8": {
+     "path": "frontend/src/client/sdk.gen.ts",
+     "start_line": 325,
+     "end_line": 332,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/client/sdk.gen.ts#L325-L332"
+    }
+   },
+   "commit": "7578e890e346fad139e34ce8900fd6b72ef7ccb1",
+   "usage": {
+    "input_tokens": 2368,
+    "output_tokens": 143
+   }
+  },
+  {
+   "id": "t07",
+   "question": "A superuser gets an error when deleting their own account from settings. Why?",
+   "gold": [
+    {
+     "path": "backend/app/api/routes/users.py",
+     "start": 132,
+     "end": 143,
+     "what": "delete_user_me"
+    }
+   ],
+   "seconds": 1.0589091860000508,
+   "answered": true,
+   "claims": [
+    {
+     "text": "When a superuser tries to delete their own account from settings (calling DELETE /api/v1/users/me), the backend explicitly checks if the current user is a superuser and raises an HTTP 403 error with the detail \"Super users are not allowed to delete themselves\".",
+     "status": "confirmed",
+     "evidence": [
+      "E1",
+      "E7"
+     ],
+     "how_to_check": null
+    }
+   ],
+   "rejected_claims": 0,
+   "missing": "",
+   "sources": {
+    "E1": {
+     "path": "backend/app/api/routes/users.py",
+     "start_line": 132,
+     "end_line": 143,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/api/routes/users.py#L132-L143"
+    },
+    "E2": {
+     "path": "backend/app/api/routes/users.py",
+     "start_line": 214,
+     "end_line": 232,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/api/routes/users.py#L214-L232"
+    },
+    "E3": {
+     "path": "frontend/src/client/sdk.gen.ts",
+     "start_line": 131,
+     "end_line": 136,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/client/sdk.gen.ts#L131-L136"
+    },
+    "E4": {
+     "path": "frontend/src/client/types.gen.ts",
+     "start_line": 656,
+     "end_line": 656,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/client/types.gen.ts#L656-L656"
+    },
+    "E5": {
+     "path": "frontend/src/components/Admin/DeleteUser.tsx",
+     "start_line": 94,
+     "end_line": 95,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/components/Admin/DeleteUser.tsx#L94-L95"
+    },
+    "E6": {
+     "path": "frontend/src/components/Admin/DeleteUser.tsx",
+     "start_line": 27,
+     "end_line": 74,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/components/Admin/DeleteUser.tsx#L27-L74"
+    },
+    "E7": {
+     "path": "frontend/src/components/UserSettings/DeleteConfirmation.tsx",
+     "start_line": 21,
+     "end_line": 67,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/components/UserSettings/DeleteConfirmation.tsx#L21-L67"
+    },
+    "E8": {
+     "path": "frontend/src/client/sdk.gen.ts",
+     "start_line": 218,
+     "end_line": 225,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/client/sdk.gen.ts#L218-L225"
+    }
+   },
+   "commit": "7578e890e346fad139e34ce8900fd6b72ef7ccb1",
+   "usage": {
+    "input_tokens": 1794,
+    "output_tokens": 126
+   }
+  },
+  {
+   "id": "t08",
+   "question": "Changing my own password fails. Which checks can reject it?",
+   "gold": [
+    {
+     "path": "backend/app/api/routes/users.py",
+     "start": 103,
+     "end": 121,
+     "what": "update_password_me"
+    },
+    {
+     "path": "backend/app/models.py",
+     "start": 45,
+     "end": 47,
+     "what": "UpdatePassword"
+    }
+   ],
+   "seconds": 1.2890549459999647,
+   "answered": true,
+   "claims": [
+    {
+     "text": "The update_password_me endpoint checks if the current password is verified and raises an HTTPException with status code 400 and detail 'Incorrect password' if not.",
+     "status": "confirmed",
+     "evidence": [
+      "E1"
+     ],
+     "how_to_check": null
+    },
+    {
+     "text": "The update_password_me endpoint checks if the new password is the same as the current password and raises an HTTPException with status code 400 and detail 'New password cannot be the same as the current one' if they match.",
+     "status": "confirmed",
+     "evidence": [
+      "E1"
+     ],
+     "how_to_check": null
+    }
+   ],
+   "rejected_claims": 0,
+   "missing": "",
+   "sources": {
+    "E1": {
+     "path": "backend/app/api/routes/users.py",
+     "start_line": 103,
+     "end_line": 121,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/api/routes/users.py#L103-L121"
+    },
+    "E2": {
+     "path": "backend/app/core/security.py",
+     "start_line": 29,
+     "end_line": 32,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/core/security.py#L29-L32"
+    },
+    "E3": {
+     "path": "backend/app/core/config.py",
+     "start_line": 79,
+     "end_line": 88,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/core/config.py#L79-L88"
+    },
+    "E4": {
+     "path": "backend/app/core/config.py",
+     "start_line": 68,
+     "end_line": 77,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/core/config.py#L68-L77"
+    },
+    "E5": {
+     "path": "backend/app/utils.py",
+     "start_line": 118,
+     "end_line": 125,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/utils.py#L118-L125"
+    },
+    "E6": {
+     "path": "frontend/src/components/UserSettings/ChangePassword.tsx",
+     "start_line": 41,
+     "end_line": 90,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/components/UserSettings/ChangePassword.tsx#L41-L90"
+    },
+    "E7": {
+     "path": "frontend/src/client/sdk.gen.ts",
+     "start_line": 72,
+     "end_line": 82,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/client/sdk.gen.ts#L72-L82"
+    },
+    "E8": {
+     "path": "backend/app/api/routes/login.py",
+     "start_line": 77,
+     "end_line": 97,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/api/routes/login.py#L77-L97"
+    }
+   },
+   "commit": "7578e890e346fad139e34ce8900fd6b72ef7ccb1",
+   "usage": {
+    "input_tokens": 1923,
+    "output_tokens": 177
+   }
+  },
+  {
+   "id": "t09",
+   "question": "How is a duplicate email prevented when users update their own profile?",
+   "gold": [
+    {
+     "path": "backend/app/api/routes/users.py",
+     "start": 81,
+     "end": 100,
+     "what": "update_user_me"
+    },
+    {
+     "path": "backend/app/models.py",
+     "start": 14,
+     "end": 14,
+     "what": "line 14"
+    }
+   ],
+   "seconds": 1.083673632,
+   "answered": true,
+   "claims": [
+    {
+     "text": "When a user updates their own profile via the patch endpoint `/me`, the code checks if `user_in.email` is provided, fetches any existing user by that email using `crud.get_user_by_email`, and if the existing user's ID does not match the current user's ID, raises an HTTP 409 exception.",
+     "status": "confirmed",
+     "evidence": [
+      "E1"
+     ],
+     "how_to_check": null
+    }
+   ],
+   "rejected_claims": 0,
+   "missing": "",
+   "sources": {
+    "E1": {
+     "path": "backend/app/api/routes/users.py",
+     "start_line": 81,
+     "end_line": 100,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/api/routes/users.py#L81-L100"
+    },
+    "E2": {
+     "path": "backend/app/api/routes/users.py",
+     "start_line": 182,
+     "end_line": 211,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/api/routes/users.py#L182-L211"
+    },
+    "E3": {
+     "path": "backend/app/api/routes/users.py",
+     "start_line": 54,
+     "end_line": 78,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/api/routes/users.py#L54-L78"
+    },
+    "E4": {
+     "path": "backend/app/core/config.py",
+     "start_line": 51,
+     "end_line": 55,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/core/config.py#L51-L55"
+    },
+    "E5": {
+     "path": "backend/app/api/routes/users.py",
+     "start_line": 146,
+     "end_line": 159,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/api/routes/users.py#L146-L159"
+    },
+    "E6": {
+     "path": "backend/app/crud.py",
+     "start_line": 45,
+     "end_line": 60,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/crud.py#L45-L60"
+    },
+    "E7": {
+     "path": "backend/app/models.py",
+     "start_line": 10,
+     "end_line": 53,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/models.py#L10-L53"
+    },
+    "E8": {
+     "path": "backend/app/api/routes/private.py",
+     "start_line": 23,
+     "end_line": 38,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/api/routes/private.py#L23-L38"
+    }
+   },
+   "commit": "7578e890e346fad139e34ce8900fd6b72ef7ccb1",
+   "usage": {
+    "input_tokens": 2350,
+    "output_tokens": 134
+   }
+  },
+  {
+   "id": "t10",
+   "question": "What happens, including the email, when an admin creates a new user?",
+   "gold": [
+    {
+     "path": "backend/app/api/routes/users.py",
+     "start": 54,
+     "end": 78,
+     "what": "create_user"
+    },
+    {
+     "path": "backend/app/utils.py",
+     "start": 87,
+     "end": 102,
+     "what": "generate_new_account_email"
+    },
+    {
+     "path": "backend/app/utils.py",
+     "start": 34,
+     "end": 57,
+     "what": "send_email"
+    },
+    {
+     "path": "backend/app/crud.py",
+     "start": 10,
+     "end": 17,
+     "what": "create_user"
+    }
+   ],
+   "seconds": 1.7539745320000293,
+   "answered": true,
+   "claims": [
+    {
+     "text": "When an admin creates a new user, the system first checks if a user with the same email already exists and raises an HTTP 400 exception if they do.",
+     "status": "confirmed",
+     "evidence": [
+      "E1"
+     ],
+     "how_to_check": null
+    },
+    {
+     "text": "If the email does not exist, the user is created via the CRUD helper, hashing their password.",
+     "status": "confirmed",
+     "evidence": [
+      "E1",
+      "E6"
+     ],
+     "how_to_check": null
+    },
+    {
+     "text": "If emails are enabled in settings and the user email is provided, a new account email is generated with a subject containing the project name and username, and HTML content rendered from the 'new_account.html' template containing the project name, username, password, email, and frontend host link.",
+     "status": "confirmed",
+     "evidence": [
+      "E1",
+      "E4"
+     ],
+     "how_to_check": null
+    },
+    {
+     "text": "The generated email is then sent to the new user's email address.",
+     "status": "confirmed",
+     "evidence": [
+      "E1"
+     ],
+     "how_to_check": null
+    },
+    {
+     "text": "Finally, the newly created user object is returned.",
+     "status": "confirmed",
+     "evidence": [
+      "E1"
+     ],
+     "how_to_check": null
+    }
+   ],
+   "rejected_claims": 0,
+   "missing": "",
+   "sources": {
+    "E1": {
+     "path": "backend/app/api/routes/users.py",
+     "start_line": 54,
+     "end_line": 78,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/api/routes/users.py#L54-L78"
+    },
+    "E2": {
+     "path": "backend/app/api/routes/private.py",
+     "start_line": 23,
+     "end_line": 38,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/api/routes/private.py#L23-L38"
+    },
+    "E3": {
+     "path": "backend/app/api/routes/users.py",
+     "start_line": 146,
+     "end_line": 159,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/api/routes/users.py#L146-L159"
+    },
+    "E4": {
+     "path": "backend/app/utils.py",
+     "start_line": 87,
+     "end_line": 102,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/utils.py#L87-L102"
+    },
+    "E5": {
+     "path": "backend/app/api/routes/users.py",
+     "start_line": 81,
+     "end_line": 100,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/api/routes/users.py#L81-L100"
+    },
+    "E6": {
+     "path": "backend/app/crud.py",
+     "start_line": 10,
+     "end_line": 17,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/crud.py#L10-L17"
+    },
+    "E7": {
+     "path": "frontend/src/components/Admin/AddUser.tsx",
+     "start_line": 55,
+     "end_line": 107,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/components/Admin/AddUser.tsx#L55-L107"
+    },
+    "E8": {
+     "path": "backend/app/api/routes/users.py",
+     "start_line": 182,
+     "end_line": 211,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/api/routes/users.py#L182-L211"
+    }
+   },
+   "commit": "7578e890e346fad139e34ce8900fd6b72ef7ccb1",
+   "usage": {
+    "input_tokens": 2283,
+    "output_tokens": 350
+   }
+  },
+  {
+   "id": "t11",
+   "question": "Trace the password recovery email from the API request to sending.",
+   "gold": [
+    {
+     "path": "backend/app/api/routes/login.py",
+     "start": 53,
+     "end": 74,
+     "what": "recover_password"
+    },
+    {
+     "path": "backend/app/utils.py",
+     "start": 105,
+     "end": 115,
+     "what": "generate_password_reset_token"
+    },
+    {
+     "path": "backend/app/utils.py",
+     "start": 70,
+     "end": 84,
+     "what": "generate_reset_password_email"
+    },
+    {
+     "path": "backend/app/utils.py",
+     "start": 34,
+     "end": 57,
+     "what": "send_email"
+    }
+   ],
+   "seconds": 1.5242635040000323,
+   "answered": true,
+   "claims": [
+    {
+     "text": "The frontend recover-password route calls LoginService.recoverPassword with the user's email.",
+     "status": "confirmed",
+     "evidence": [
+      "E3"
+     ],
+     "how_to_check": null
+    },
+    {
+     "text": "LoginService.recoverPassword sends a POST request to /api/v1/password-recovery/{email}.",
+     "status": "confirmed",
+     "evidence": [
+      "E2"
+     ],
+     "how_to_check": null
+    },
+    {
+     "text": "The backend endpoint @router.post(\"/password-recovery/{email}\") handles the password recovery request.",
+     "status": "confirmed",
+     "evidence": [
+      "E1"
+     ],
+     "how_to_check": null
+    },
+    {
+     "text": "The backend endpoint checks if the user exists via crud.get_user_by_email.",
+     "status": "confirmed",
+     "evidence": [
+      "E1"
+     ],
+     "how_to_check": null
+    },
+    {
+     "text": "If the user exists, a password reset token and email data are generated, and send_email is called.",
+     "status": "confirmed",
+     "evidence": [
+      "E1"
+     ],
+     "how_to_check": null
+    }
+   ],
+   "rejected_claims": 0,
+   "missing": "",
+   "sources": {
+    "E1": {
+     "path": "backend/app/api/routes/login.py",
+     "start_line": 53,
+     "end_line": 74,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/api/routes/login.py#L53-L74"
+    },
+    "E2": {
+     "path": "frontend/src/client/sdk.gen.ts",
+     "start_line": 59,
+     "end_line": 65,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/client/sdk.gen.ts#L59-L65"
+    },
+    "E3": {
+     "path": "frontend/src/routes/recover-password.tsx",
+     "start_line": 51,
+     "end_line": 102,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/routes/recover-password.tsx#L51-L102"
+    },
+    "E4": {
+     "path": "backend/app/api/routes/login.py",
+     "start_line": 100,
+     "end_line": 123,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/api/routes/login.py#L100-L123"
+    },
+    "E5": {
+     "path": "frontend/src/client/sdk.gen.ts",
+     "start_line": 89,
+     "end_line": 96,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/client/sdk.gen.ts#L89-L96"
+    },
+    "E6": {
+     "path": "frontend/src/client/types.gen.ts",
+     "start_line": 386,
+     "end_line": 396,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/client/types.gen.ts#L386-L396"
+    },
+    "E7": {
+     "path": "frontend/src/client/types.gen.ts",
+     "start_line": 441,
+     "end_line": 451,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/client/types.gen.ts#L441-L451"
+    },
+    "E8": {
+     "path": "frontend/src/routes/recover-password.tsx",
+     "start_line": 32,
+     "end_line": 50,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/routes/recover-password.tsx#L32-L50"
+    }
+   },
+   "commit": "7578e890e346fad139e34ce8900fd6b72ef7ccb1",
+   "usage": {
+    "input_tokens": 1849,
+    "output_tokens": 304
+   }
+  },
+  {
+   "id": "t12",
+   "question": "How does the app stop default secrets being used outside development?",
+   "gold": [
+    {
+     "path": "backend/app/core/config.py",
+     "start": 68,
+     "end": 77,
+     "what": "Settings._check_default_secret"
+    },
+    {
+     "path": "backend/app/core/config.py",
+     "start": 79,
+     "end": 88,
+     "what": "Settings._enforce_non_default_secrets"
+    }
+   ],
+   "seconds": 4.393992827000034,
+   "answered": true,
+   "claims": [
+    {
+     "text": "The Settings model uses a model validator _enforce_non_default_secrets to check secrets like SECRET_KEY, DATABASE_URL password, and FIRST_SUPERUSER_PASSWORD.",
+     "status": "confirmed",
+     "evidence": [
+      "E1"
+     ],
+     "how_to_check": null
+    },
+    {
+     "text": "If a secret value equals \"changethis\", _check_default_secret issues a warning in development mode, but raises a ValueError outside of development.",
+     "status": "confirmed",
+     "evidence": [
+      "E2"
+     ],
+     "how_to_check": null
+    }
+   ],
+   "rejected_claims": 0,
+   "missing": "",
+   "sources": {
+    "E1": {
+     "path": "backend/app/core/config.py",
+     "start_line": 79,
+     "end_line": 88,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/core/config.py#L79-L88"
+    },
+    "E2": {
+     "path": "backend/app/core/config.py",
+     "start_line": 68,
+     "end_line": 77,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/core/config.py#L68-L77"
+    },
+    "E3": {
+     "path": "backend/app/core/config.py",
+     "start_line": 1,
+     "end_line": 32,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/core/config.py#L1-L32"
+    },
+    "E4": {
+     "path": "backend/app/core/config.py",
+     "start_line": 89,
+     "end_line": 91,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/core/config.py#L89-L91"
+    },
+    "E5": {
+     "path": "frontend/src/components/UserSettings/ChangePassword.tsx",
+     "start_line": 145,
+     "end_line": 146,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/components/UserSettings/ChangePassword.tsx#L145-L146"
+    },
+    "E6": {
+     "path": "frontend/src/hooks/useAuth.ts",
+     "start_line": 68,
+     "end_line": 70,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/hooks/useAuth.ts#L68-L70"
+    },
+    "E7": {
+     "path": "frontend/playwright.config.ts",
+     "start_line": 1,
+     "end_line": 50,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/playwright.config.ts#L1-L50"
+    },
+    "E8": {
+     "path": "frontend/src/routes/reset-password.tsx",
+     "start_line": 1,
+     "end_line": 46,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/routes/reset-password.tsx#L1-L46"
+    }
+   },
+   "commit": "7578e890e346fad139e34ce8900fd6b72ef7ccb1",
+   "usage": {
+    "input_tokens": 1982,
+    "output_tokens": 151
+   }
+  },
+  {
+   "id": "t13",
+   "question": "Which condition turns email features on?",
+   "gold": [
+    {
+     "path": "backend/app/core/config.py",
+     "start": 59,
+     "end": 62,
+     "what": "Settings.emails_enabled"
+    }
+   ],
+   "seconds": 0.8227543309999419,
+   "answered": true,
+   "claims": [
+    {
+     "text": "Email features are enabled when both SMTP_HOST and EMAILS_FROM_EMAIL are provided.",
+     "status": "confirmed",
+     "evidence": [
+      "E1"
+     ],
+     "how_to_check": null
+    }
+   ],
+   "rejected_claims": 0,
+   "missing": "",
+   "sources": {
+    "E1": {
+     "path": "backend/app/core/config.py",
+     "start_line": 59,
+     "end_line": 62,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/core/config.py#L59-L62"
+    },
+    "E2": {
+     "path": "backend/app/core/config.py",
+     "start_line": 51,
+     "end_line": 55,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/core/config.py#L51-L55"
+    },
+    "E3": {
+     "path": "backend/app/core/config.py",
+     "start_line": 63,
+     "end_line": 67,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/core/config.py#L63-L67"
+    },
+    "E4": {
+     "path": "backend/app/alembic/versions/9c0a54914c78_add_max_length_for_string_varchar_.py",
+     "start_line": 46,
+     "end_line": 69,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/alembic/versions/9c0a54914c78_add_max_length_for_string_varchar_.py#L46-L69"
+    },
+    "E5": {
+     "path": "packages/react-email/emails/reset_password.tsx",
+     "start_line": 48,
+     "end_line": 61,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/packages/react-email/emails/reset_password.tsx#L48-L61"
+    },
+    "E6": {
+     "path": "backend/app/core/config.py",
+     "start_line": 56,
+     "end_line": 58,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/core/config.py#L56-L58"
+    },
+    "E7": {
+     "path": "frontend/src/components/Sidebar/User.tsx",
+     "start_line": 22,
+     "end_line": 25,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/components/Sidebar/User.tsx#L22-L25"
+    },
+    "E8": {
+     "path": "backend/app/utils.py",
+     "start_line": 34,
+     "end_line": 57,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/utils.py#L34-L57"
+    }
+   },
+   "commit": "7578e890e346fad139e34ce8900fd6b72ef7ccb1",
+   "usage": {
+    "input_tokens": 1396,
+    "output_tokens": 79
+   }
+  },
+  {
+   "id": "t14",
+   "question": "How is CORS configured?",
+   "gold": [
+    {
+     "path": "backend/app/main.py",
+     "start": 27,
+     "end": 33,
+     "what": "lines 27-33"
+    }
+   ],
+   "seconds": 1.051977817000079,
+   "answered": true,
+   "claims": [
+    {
+     "text": "CORS is configured in the FastAPI application using Starlette's CORSMiddleware.",
+     "status": "confirmed",
+     "evidence": [
+      "E4",
+      "E5"
+     ],
+     "how_to_check": null
+    },
+    {
+     "text": "CORS allows origins based on settings.FRONTEND_HOST, allows credentials, and allows all methods and headers.",
+     "status": "confirmed",
+     "evidence": [
+      "E5"
+     ],
+     "how_to_check": null
+    }
+   ],
+   "rejected_claims": 0,
+   "missing": "",
+   "sources": {
+    "E1": {
+     "path": "frontend/playwright.config.ts",
+     "start_line": 1,
+     "end_line": 50,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/playwright.config.ts#L1-L50"
+    },
+    "E2": {
+     "path": "frontend/src/client/core/types.gen.ts",
+     "start_line": 35,
+     "end_line": 75,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/client/core/types.gen.ts#L35-L75"
+    },
+    "E3": {
+     "path": "frontend/src/client/client/types.gen.ts",
+     "start_line": 19,
+     "end_line": 50,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/client/client/types.gen.ts#L19-L50"
+    },
+    "E4": {
+     "path": "backend/app/main.py",
+     "start_line": 1,
+     "end_line": 13,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/main.py#L1-L13"
+    },
+    "E5": {
+     "path": "backend/app/main.py",
+     "start_line": 16,
+     "end_line": 36,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/main.py#L16-L36"
+    },
+    "E6": {
+     "path": "backend/app/api/deps.py",
+     "start_line": 24,
+     "end_line": 29,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/api/deps.py#L24-L29"
+    },
+    "E7": {
+     "path": "frontend/src/client/client/types.gen.ts",
+     "start_line": 141,
+     "end_line": 149,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/client/client/types.gen.ts#L141-L149"
+    },
+    "E8": {
+     "path": "backend/app/alembic/env.py",
+     "start_line": 58,
+     "end_line": 80,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/alembic/env.py#L58-L80"
+    }
+   },
+   "commit": "7578e890e346fad139e34ce8900fd6b72ef7ccb1",
+   "usage": {
+    "input_tokens": 2302,
+    "output_tokens": 142
+   }
+  },
+  {
+   "id": "t15",
+   "question": "How does the frontend keep non-superusers out of the admin page?",
+   "gold": [
+    {
+     "path": "frontend/src/routes/_layout/admin.tsx",
+     "start": 22,
+     "end": 29,
+     "what": "lines 22-29"
+    }
+   ],
+   "seconds": 1.2150598780000337,
+   "answered": true,
+   "claims": [
+    {
+     "text": "The frontend uses a beforeLoad hook in the admin route to fetch the current user and check if they are a superuser.",
+     "status": "confirmed",
+     "evidence": [
+      "E1"
+     ],
+     "how_to_check": null
+    },
+    {
+     "text": "If the current user is not a superuser, the frontend redirects them to the root path (\"/\").",
+     "status": "confirmed",
+     "evidence": [
+      "E1"
+     ],
+     "how_to_check": null
+    }
+   ],
+   "rejected_claims": 0,
+   "missing": "",
+   "sources": {
+    "E1": {
+     "path": "frontend/src/routes/_layout/admin.tsx",
+     "start_line": 19,
+     "end_line": 38,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/routes/_layout/admin.tsx#L19-L38"
+    },
+    "E2": {
+     "path": "frontend/src/components/Admin/AddUser.tsx",
+     "start_line": 236,
+     "end_line": 237,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/components/Admin/AddUser.tsx#L236-L237"
+    },
+    "E3": {
+     "path": "frontend/src/components/Admin/DeleteUser.tsx",
+     "start_line": 94,
+     "end_line": 95,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/components/Admin/DeleteUser.tsx#L94-L95"
+    },
+    "E4": {
+     "path": "backend/app/api/routes/users.py",
+     "start_line": 132,
+     "end_line": 143,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/api/routes/users.py#L132-L143"
+    },
+    "E5": {
+     "path": "backend/app/core/config.py",
+     "start_line": 79,
+     "end_line": 88,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/core/config.py#L79-L88"
+    },
+    "E6": {
+     "path": "backend/app/api/routes/users.py",
+     "start_line": 214,
+     "end_line": 232,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/api/routes/users.py#L214-L232"
+    },
+    "E7": {
+     "path": "frontend/src/components/Admin/DeleteUser.tsx",
+     "start_line": 27,
+     "end_line": 74,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/components/Admin/DeleteUser.tsx#L27-L74"
+    },
+    "E8": {
+     "path": "frontend/src/components/Admin/EditUser.tsx",
+     "start_line": 238,
+     "end_line": 239,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/components/Admin/EditUser.tsx#L238-L239"
+    }
+   },
+   "commit": "7578e890e346fad139e34ce8900fd6b72ef7ccb1",
+   "usage": {
+    "input_tokens": 1522,
+    "output_tokens": 142
+   }
+  },
+  {
+   "id": "t16",
+   "question": "How does the frontend turn an API error into a message for the user?",
+   "gold": [
+    {
+     "path": "frontend/src/utils.ts",
+     "start": 3,
+     "end": 15,
+     "what": "extractErrorMessage"
+    },
+    {
+     "path": "frontend/src/utils.ts",
+     "start": 17,
+     "end": 20,
+     "what": "handleError"
+    }
+   ],
+   "seconds": 1.2380800340000633,
+   "answered": true,
+   "claims": [
+    {
+     "text": "The frontend extracts error messages using the extractErrorMessage function which checks if an error is an AxiosError.",
+     "status": "confirmed",
+     "evidence": [
+      "E1"
+     ],
+     "how_to_check": null
+    },
+    {
+     "text": "If the AxiosError contains a detail array with items, the first item's message (msg) is returned.",
+     "status": "confirmed",
+     "evidence": [
+      "E1"
+     ],
+     "how_to_check": null
+    },
+    {
+     "text": "If the AxiosError detail is a string, that string is returned as the error message.",
+     "status": "confirmed",
+     "evidence": [
+      "E1"
+     ],
+     "how_to_check": null
+    },
+    {
+     "text": "If no specific detail is found in the AxiosError, the standard error message is returned.",
+     "status": "confirmed",
+     "evidence": [
+      "E1"
+     ],
+     "how_to_check": null
+    },
+    {
+     "text": "For non-Axios errors, extractErrorMessage returns a default \"Something went wrong.\" string.",
+     "status": "confirmed",
+     "evidence": [
+      "E1"
+     ],
+     "how_to_check": null
+    },
+    {
+     "text": "The handleError function uses extractErrorMessage to retrieve the message and passes it to a callback context.",
+     "status": "confirmed",
+     "evidence": [
+      "E3"
+     ],
+     "how_to_check": null
+    }
+   ],
+   "rejected_claims": 0,
+   "missing": "",
+   "sources": {
+    "E1": {
+     "path": "frontend/src/utils.ts",
+     "start_line": 3,
+     "end_line": 15,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/utils.ts#L3-L15"
+    },
+    "E2": {
+     "path": "frontend/src/client/types.gen.ts",
+     "start_line": 114,
+     "end_line": 117,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/client/types.gen.ts#L114-L117"
+    },
+    "E3": {
+     "path": "frontend/src/utils.ts",
+     "start_line": 17,
+     "end_line": 20,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/utils.ts#L17-L20"
+    },
+    "E4": {
+     "path": "frontend/src/client/types.gen.ts",
+     "start_line": 519,
+     "end_line": 519,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/client/types.gen.ts#L519-L519"
+    },
+    "E5": {
+     "path": "frontend/src/client/types.gen.ts",
+     "start_line": 576,
+     "end_line": 576,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/client/types.gen.ts#L576-L576"
+    },
+    "E6": {
+     "path": "frontend/src/client/types.gen.ts",
+     "start_line": 494,
+     "end_line": 494,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/client/types.gen.ts#L494-L494"
+    },
+    "E7": {
+     "path": "frontend/src/client/types.gen.ts",
+     "start_line": 601,
+     "end_line": 601,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/client/types.gen.ts#L601-L601"
+    },
+    "E8": {
+     "path": "frontend/src/client/types.gen.ts",
+     "start_line": 686,
+     "end_line": 686,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/client/types.gen.ts#L686-L686"
+    }
+   },
+   "commit": "7578e890e346fad139e34ce8900fd6b72ef7ccb1",
+   "usage": {
+    "input_tokens": 805,
+    "output_tokens": 351
+   }
+  },
+  {
+   "id": "t17",
+   "question": "How is the owner of a newly created item set?",
+   "gold": [
+    {
+     "path": "backend/app/api/routes/items.py",
+     "start": 61,
+     "end": 72,
+     "what": "create_item"
+    }
+   ],
+   "seconds": 4.117778453000028,
+   "answered": true,
+   "claims": [
+    {
+     "text": "In the backend CRUD function create_item, the owner_id of the newly created item is set using the provided owner_id parameter via model_validate.",
+     "status": "confirmed",
+     "evidence": [
+      "E1"
+     ],
+     "how_to_check": null
+    },
+    {
+     "text": "In the items API route create_item, the owner_id of the newly created item is set using the current_user's id via model_validate.",
+     "status": "confirmed",
+     "evidence": [
+      "E2"
+     ],
+     "how_to_check": null
+    }
+   ],
+   "rejected_claims": 0,
+   "missing": "",
+   "sources": {
+    "E1": {
+     "path": "backend/app/crud.py",
+     "start_line": 63,
+     "end_line": 68,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/crud.py#L63-L68"
+    },
+    "E2": {
+     "path": "backend/app/api/routes/items.py",
+     "start_line": 61,
+     "end_line": 72,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/api/routes/items.py#L61-L72"
+    },
+    "E3": {
+     "path": "backend/app/models.py",
+     "start_line": 54,
+     "end_line": 108,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/models.py#L54-L108"
+    },
+    "E4": {
+     "path": "frontend/src/client/sdk.gen.ts",
+     "start_line": 307,
+     "end_line": 318,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/client/sdk.gen.ts#L307-L318"
+    },
+    "E5": {
+     "path": "backend/app/alembic/versions/fe56fa70289e_add_created_at_to_user_and_item.py",
+     "start_line": 1,
+     "end_line": 19,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/alembic/versions/fe56fa70289e_add_created_at_to_user_and_item.py#L1-L19"
+    },
+    "E6": {
+     "path": "backend/app/alembic/versions/d98dd8ec85a3_edit_replace_id_integers_in_all_models_.py",
+     "start_line": 52,
+     "end_line": 55,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/alembic/versions/d98dd8ec85a3_edit_replace_id_integers_in_all_models_.py#L52-L55"
+    },
+    "E7": {
+     "path": "frontend/src/components/Items/AddItem.tsx",
+     "start_line": 40,
+     "end_line": 91,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/components/Items/AddItem.tsx#L40-L91"
+    },
+    "E8": {
+     "path": "backend/app/api/routes/items.py",
+     "start_line": 48,
+     "end_line": 58,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/api/routes/items.py#L48-L58"
+    }
+   },
+   "commit": "7578e890e346fad139e34ce8900fd6b72ef7ccb1",
+   "usage": {
+    "input_tokens": 2207,
+    "output_tokens": 160
+   }
+  },
+  {
+   "id": "t18",
+   "question": "What happens in the frontend when a user logs out?",
+   "gold": [
+    {
+     "path": "frontend/src/hooks/useAuth.ts",
+     "start": 56,
+     "end": 59,
+     "what": "useAuth.logout"
+    }
+   ],
+   "seconds": 1.0008260369999107,
+   "answered": true,
+   "claims": [
+    {
+     "text": "When a user logs out, the access token is removed from localStorage and the user is navigated to the login route.",
+     "status": "confirmed",
+     "evidence": [
+      "E4"
+     ],
+     "how_to_check": "Inspect the logout function implementation in frontend/src/hooks/useAuth.ts."
+    }
+   ],
+   "rejected_claims": 0,
+   "missing": "",
+   "sources": {
+    "E1": {
+     "path": "frontend/src/components/Sidebar/User.tsx",
+     "start_line": 87,
+     "end_line": 97,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/components/Sidebar/User.tsx#L87-L97"
+    },
+    "E2": {
+     "path": "frontend/src/routes/login.tsx",
+     "start_line": 34,
+     "end_line": 52,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/routes/login.tsx#L34-L52"
+    },
+    "E3": {
+     "path": "frontend/src/routes/login.tsx",
+     "start_line": 53,
+     "end_line": 105,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/routes/login.tsx#L53-L105"
+    },
+    "E4": {
+     "path": "frontend/src/hooks/useAuth.ts",
+     "start_line": 18,
+     "end_line": 67,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/hooks/useAuth.ts#L18-L67"
+    },
+    "E5": {
+     "path": "frontend/src/routes/login.tsx",
+     "start_line": 106,
+     "end_line": 142,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/routes/login.tsx#L106-L142"
+    },
+    "E6": {
+     "path": "backend/app/api/routes/users.py",
+     "start_line": 214,
+     "end_line": 232,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/api/routes/users.py#L214-L232"
+    },
+    "E7": {
+     "path": "backend/app/api/routes/users.py",
+     "start_line": 132,
+     "end_line": 143,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/api/routes/users.py#L132-L143"
+    },
+    "E8": {
+     "path": "backend/app/api/routes/users.py",
+     "start_line": 32,
+     "end_line": 51,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/api/routes/users.py#L32-L51"
+    }
+   },
+   "commit": "7578e890e346fad139e34ce8900fd6b72ef7ccb1",
+   "usage": {
+    "input_tokens": 2241,
+    "output_tokens": 110
+   }
+  },
+  {
+   "id": "t19",
+   "question": "How is two-factor authentication implemented?",
+   "gold": [],
+   "seconds": 1.1555565799999385,
+   "answered": false,
+   "claims": [],
+   "rejected_claims": 0,
+   "missing": "The provided evidence does not contain any information regarding two-factor authentication.",
+   "sources": {
+    "E1": {
+     "path": "backend/app/crud.py",
+     "start_line": 38,
+     "end_line": 44,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/crud.py#L38-L44"
+    },
+    "E2": {
+     "path": "backend/app/api/deps.py",
+     "start_line": 1,
+     "end_line": 20,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/api/deps.py#L1-L20"
+    },
+    "E3": {
+     "path": "backend/app/crud.py",
+     "start_line": 45,
+     "end_line": 60,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/crud.py#L45-L60"
+    },
+    "E4": {
+     "path": "backend/app/api/routes/private.py",
+     "start_line": 1,
+     "end_line": 22,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/api/routes/private.py#L1-L22"
+    },
+    "E5": {
+     "path": "backend/app/models.py",
+     "start_line": 10,
+     "end_line": 53,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/models.py#L10-L53"
+    },
+    "E6": {
+     "path": "backend/app/api/routes/users.py",
+     "start_line": 1,
+     "end_line": 31,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/api/routes/users.py#L1-L31"
+    },
+    "E7": {
+     "path": "frontend/src/components/Admin/AddUser.tsx",
+     "start_line": 151,
+     "end_line": 194,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/components/Admin/AddUser.tsx#L151-L194"
+    },
+    "E8": {
+     "path": "frontend/src/hooks/useAuth.ts",
+     "start_line": 18,
+     "end_line": 67,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/hooks/useAuth.ts#L18-L67"
+    }
+   },
+   "commit": "7578e890e346fad139e34ce8900fd6b72ef7ccb1",
+   "usage": {
+    "input_tokens": 2476,
+    "output_tokens": 36
+   }
+  },
+  {
+   "id": "t20",
+   "question": "How are API rate limits enforced?",
+   "gold": [],
+   "seconds": 1.1778164069999093,
+   "answered": false,
+   "claims": [],
+   "rejected_claims": 0,
+   "missing": "The provided evidence does not contain any code or information regarding how API rate limits are enforced.",
+   "sources": {
+    "E1": {
+     "path": "frontend/src/client/types.gen.ts",
+     "start_line": 471,
+     "end_line": 485,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/client/types.gen.ts#L471-L485"
+    },
+    "E2": {
+     "path": "frontend/src/client/core/params.gen.ts",
+     "start_line": 154,
+     "end_line": 169,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/client/core/params.gen.ts#L154-L169"
+    },
+    "E3": {
+     "path": "frontend/src/client/core/serverSentEvents.gen.ts",
+     "start_line": 5,
+     "end_line": 49,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/client/core/serverSentEvents.gen.ts#L5-L49"
+    },
+    "E4": {
+     "path": "frontend/src/client/core/types.gen.ts",
+     "start_line": 35,
+     "end_line": 75,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/client/core/types.gen.ts#L35-L75"
+    },
+    "E5": {
+     "path": "frontend/src/client/sdk.gen.ts",
+     "start_line": 183,
+     "end_line": 194,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/client/sdk.gen.ts#L183-L194"
+    },
+    "E6": {
+     "path": "frontend/src/client/types.gen.ts",
+     "start_line": 775,
+     "end_line": 789,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/client/types.gen.ts#L775-L789"
+    },
+    "E7": {
+     "path": "frontend/src/client/client/client.gen.ts",
+     "start_line": 69,
+     "end_line": 116,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/client/client/client.gen.ts#L69-L116"
+    },
+    "E8": {
+     "path": "frontend/src/client/core/params.gen.ts",
+     "start_line": 97,
+     "end_line": 103,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/client/core/params.gen.ts#L97-L103"
+    }
+   },
+   "commit": "7578e890e346fad139e34ce8900fd6b72ef7ccb1",
+   "usage": {
+    "input_tokens": 2235,
+    "output_tokens": 40
+   }
+  },
+  {
+   "id": "u01",
+   "question": "Who can view a single item by its ID?",
+   "gold": [
+    {
+     "path": "backend/app/api/routes/items.py",
+     "start": 48,
+     "end": 58,
+     "what": "read_item"
+    }
+   ],
+   "seconds": 1.420756138999991,
+   "answered": true,
+   "claims": [
+    {
+     "text": "A user can view a single item by its ID if they are a superuser or if they are the owner of the item.",
+     "status": "confirmed",
+     "evidence": [
+      "E1"
+     ],
+     "how_to_check": null
+    }
+   ],
+   "rejected_claims": 0,
+   "missing": "",
+   "sources": {
+    "E1": {
+     "path": "backend/app/api/routes/items.py",
+     "start_line": 48,
+     "end_line": 58,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/api/routes/items.py#L48-L58"
+    },
+    "E2": {
+     "path": "frontend/src/client/sdk.gen.ts",
+     "start_line": 333,
+     "end_line": 338,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/client/sdk.gen.ts#L333-L338"
+    },
+    "E3": {
+     "path": "backend/app/api/routes/users.py",
+     "start_line": 162,
+     "end_line": 179,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/api/routes/users.py#L162-L179"
+    },
+    "E4": {
+     "path": "frontend/src/client/sdk.gen.ts",
+     "start_line": 226,
+     "end_line": 231,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/client/sdk.gen.ts#L226-L231"
+    },
+    "E5": {
+     "path": "backend/app/api/routes/items.py",
+     "start_line": 13,
+     "end_line": 45,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/api/routes/items.py#L13-L45"
+    },
+    "E6": {
+     "path": "backend/app/api/routes/items.py",
+     "start_line": 99,
+     "end_line": 113,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/api/routes/items.py#L99-L113"
+    },
+    "E7": {
+     "path": "backend/app/models.py",
+     "start_line": 54,
+     "end_line": 108,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/models.py#L54-L108"
+    },
+    "E8": {
+     "path": "backend/app/crud.py",
+     "start_line": 63,
+     "end_line": 68,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/crud.py#L63-L68"
+    }
+   },
+   "commit": "7578e890e346fad139e34ce8900fd6b72ef7ccb1",
+   "usage": {
+    "input_tokens": 1989,
+    "output_tokens": 86
+   }
+  },
+  {
+   "id": "u02",
+   "question": "What fields can an admin change when updating another user, and what can reject the update?",
+   "gold": [
+    {
+     "path": "backend/app/api/routes/users.py",
+     "start": 182,
+     "end": 211,
+     "what": "update_user"
+    },
+    {
+     "path": "backend/app/models.py",
+     "start": 32,
+     "end": 37,
+     "what": "lines 32-37"
+    }
+   ],
+   "seconds": 1.7056755380000368,
+   "answered": true,
+   "claims": [
+    {
+     "text": "An admin updates another user via the update_user endpoint which uses the UserUpdate model.",
+     "status": "confirmed",
+     "evidence": [
+      "E1",
+      "E5"
+     ],
+     "how_to_check": "Inspect backend/app/api/routes/users.py for update_user and backend/app/models.py for UserUpdate."
+    },
+    {
+     "text": "The fields that can be updated via UserUpdate are email, is_active, is_superuser, full_name, and password.",
+     "status": "confirmed",
+     "evidence": [
+      "E5"
+     ],
+     "how_to_check": "Examine the fields defined in the UserUpdate class inside backend/app/models.py."
+    },
+    {
+     "text": "An update can be rejected with a 404 status code if the user with the specified user_id does not exist.",
+     "status": "confirmed",
+     "evidence": [
+      "E1"
+     ],
+     "how_to_check": "Check the not db_user check in backend/app/api/routes/users.py."
+    },
+    {
+     "text": "An update can be rejected with a 409 status code if another user with the same email already exists in the system.",
+     "status": "confirmed",
+     "evidence": [
+      "E1"
+     ],
+     "how_to_check": "Check the existing_user email check in backend/app/api/routes/users.py."
+    }
+   ],
+   "rejected_claims": 0,
+   "missing": "",
+   "sources": {
+    "E1": {
+     "path": "backend/app/api/routes/users.py",
+     "start_line": 182,
+     "end_line": 211,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/api/routes/users.py#L182-L211"
+    },
+    "E2": {
+     "path": "backend/app/crud.py",
+     "start_line": 20,
+     "end_line": 31,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/crud.py#L20-L31"
+    },
+    "E3": {
+     "path": "backend/app/api/routes/users.py",
+     "start_line": 81,
+     "end_line": 100,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/api/routes/users.py#L81-L100"
+    },
+    "E4": {
+     "path": "frontend/src/client/sdk.gen.ts",
+     "start_line": 246,
+     "end_line": 257,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/client/sdk.gen.ts#L246-L257"
+    },
+    "E5": {
+     "path": "backend/app/models.py",
+     "start_line": 10,
+     "end_line": 53,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/models.py#L10-L53"
+    },
+    "E6": {
+     "path": "backend/app/api/routes/items.py",
+     "start_line": 75,
+     "end_line": 96,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/api/routes/items.py#L75-L96"
+    },
+    "E7": {
+     "path": "backend/app/api/routes/users.py",
+     "start_line": 103,
+     "end_line": 121,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/api/routes/users.py#L103-L121"
+    },
+    "E8": {
+     "path": "frontend/src/components/Admin/EditUser.tsx",
+     "start_line": 109,
+     "end_line": 152,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/components/Admin/EditUser.tsx#L109-L152"
+    }
+   },
+   "commit": "7578e890e346fad139e34ce8900fd6b72ef7ccb1",
+   "usage": {
+    "input_tokens": 2568,
+    "output_tokens": 395
+   }
+  },
+  {
+   "id": "u03",
+   "question": "Who can view another user's profile by ID?",
+   "gold": [
+    {
+     "path": "backend/app/api/routes/users.py",
+     "start": 162,
+     "end": 179,
+     "what": "read_user_by_id"
+    }
+   ],
+   "seconds": 0.7810206529999277,
+   "answered": true,
+   "claims": [
+    {
+     "text": "A user can view their own profile by ID, or a superuser can view any user's profile by ID.",
+     "status": "confirmed",
+     "evidence": [
+      "E1"
+     ],
+     "how_to_check": null
+    }
+   ],
+   "rejected_claims": 0,
+   "missing": "",
+   "sources": {
+    "E1": {
+     "path": "backend/app/api/routes/users.py",
+     "start_line": 162,
+     "end_line": 179,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/api/routes/users.py#L162-L179"
+    },
+    "E2": {
+     "path": "frontend/src/client/sdk.gen.ts",
+     "start_line": 226,
+     "end_line": 231,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/client/sdk.gen.ts#L226-L231"
+    },
+    "E3": {
+     "path": "backend/app/api/routes/users.py",
+     "start_line": 32,
+     "end_line": 51,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/api/routes/users.py#L32-L51"
+    },
+    "E4": {
+     "path": "backend/app/api/routes/users.py",
+     "start_line": 124,
+     "end_line": 129,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/api/routes/users.py#L124-L129"
+    },
+    "E5": {
+     "path": "backend/app/api/deps.py",
+     "start_line": 52,
+     "end_line": 57,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/api/deps.py#L52-L57"
+    },
+    "E6": {
+     "path": "backend/app/api/routes/items.py",
+     "start_line": 48,
+     "end_line": 58,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/api/routes/items.py#L48-L58"
+    },
+    "E7": {
+     "path": "frontend/src/client/sdk.gen.ts",
+     "start_line": 145,
+     "end_line": 150,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/client/sdk.gen.ts#L145-L150"
+    },
+    "E8": {
+     "path": "backend/app/api/routes/private.py",
+     "start_line": 23,
+     "end_line": 38,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/api/routes/private.py#L23-L38"
+    }
+   },
+   "commit": "7578e890e346fad139e34ce8900fd6b72ef7ccb1",
+   "usage": {
+    "input_tokens": 1367,
+    "output_tokens": 84
+   }
+  },
+  {
+   "id": "u04",
+   "question": "How is the list of all users paginated and ordered?",
+   "gold": [
+    {
+     "path": "backend/app/api/routes/users.py",
+     "start": 32,
+     "end": 51,
+     "what": "read_users"
+    }
+   ],
+   "seconds": 1.346496823999928,
+   "answered": true,
+   "claims": [
+    {
+     "text": "The list of users is paginated using skip and limit parameters with default values of 0 and 100 respectively.",
+     "status": "confirmed",
+     "evidence": [
+      "E1"
+     ],
+     "how_to_check": null
+    },
+    {
+     "text": "The list of users is ordered by User.created_at in descending order.",
+     "status": "confirmed",
+     "evidence": [
+      "E1"
+     ],
+     "how_to_check": null
+    }
+   ],
+   "rejected_claims": 0,
+   "missing": "",
+   "sources": {
+    "E1": {
+     "path": "backend/app/api/routes/users.py",
+     "start_line": 32,
+     "end_line": 51,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/api/routes/users.py#L32-L51"
+    },
+    "E2": {
+     "path": "backend/app/api/routes/items.py",
+     "start_line": 13,
+     "end_line": 45,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/api/routes/items.py#L13-L45"
+    },
+    "E3": {
+     "path": "frontend/src/components/ui/pagination.tsx",
+     "start_line": 11,
+     "end_line": 21,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/components/ui/pagination.tsx#L11-L21"
+    },
+    "E4": {
+     "path": "frontend/src/components/ui/pagination.tsx",
+     "start_line": 40,
+     "end_line": 43,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/components/ui/pagination.tsx#L40-L43"
+    },
+    "E5": {
+     "path": "frontend/src/components/ui/pagination.tsx",
+     "start_line": 36,
+     "end_line": 38,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/components/ui/pagination.tsx#L36-L38"
+    },
+    "E6": {
+     "path": "frontend/src/components/ui/pagination.tsx",
+     "start_line": 45,
+     "end_line": 66,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/components/ui/pagination.tsx#L45-L66"
+    },
+    "E7": {
+     "path": "frontend/src/client/core/queryKeySerializer.gen.ts",
+     "start_line": 55,
+     "end_line": 58,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/client/core/queryKeySerializer.gen.ts#L55-L58"
+    },
+    "E8": {
+     "path": "frontend/src/components/ui/pagination.tsx",
+     "start_line": 23,
+     "end_line": 34,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/components/ui/pagination.tsx#L23-L34"
+    }
+   },
+   "commit": "7578e890e346fad139e34ce8900fd6b72ef7ccb1",
+   "usage": {
+    "input_tokens": 1464,
+    "output_tokens": 136
+   }
+  },
+  {
+   "id": "u05",
+   "question": "Which fields is a user allowed to change on their own profile?",
+   "gold": [
+    {
+     "path": "backend/app/models.py",
+     "start": 40,
+     "end": 42,
+     "what": "UserUpdateMe"
+    },
+    {
+     "path": "backend/app/api/routes/users.py",
+     "start": 81,
+     "end": 100,
+     "what": "update_user_me"
+    }
+   ],
+   "seconds": 0.9849409549999564,
+   "answered": true,
+   "claims": [
+    {
+     "text": "A user updating their own profile via the /me endpoint uses the UserUpdateMe model which allows changing full_name and email.",
+     "status": "confirmed",
+     "evidence": [
+      "E1",
+      "E2"
+     ],
+     "how_to_check": "Inspect backend/app/api/routes/users.py for update_user_me and backend/app/models.py for UserUpdateMe."
+    }
+   ],
+   "rejected_claims": 0,
+   "missing": "",
+   "sources": {
+    "E1": {
+     "path": "backend/app/api/routes/users.py",
+     "start_line": 81,
+     "end_line": 100,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/api/routes/users.py#L81-L100"
+    },
+    "E2": {
+     "path": "backend/app/models.py",
+     "start_line": 10,
+     "end_line": 53,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/models.py#L10-L53"
+    },
+    "E3": {
+     "path": "frontend/src/components/Admin/AddUser.tsx",
+     "start_line": 108,
+     "end_line": 150,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/components/Admin/AddUser.tsx#L108-L150"
+    },
+    "E4": {
+     "path": "backend/app/models.py",
+     "start_line": 54,
+     "end_line": 108,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/models.py#L54-L108"
+    },
+    "E5": {
+     "path": "backend/app/core/config.py",
+     "start_line": 51,
+     "end_line": 55,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/core/config.py#L51-L55"
+    },
+    "E6": {
+     "path": "backend/app/api/routes/users.py",
+     "start_line": 132,
+     "end_line": 143,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/api/routes/users.py#L132-L143"
+    },
+    "E7": {
+     "path": "backend/app/api/routes/users.py",
+     "start_line": 146,
+     "end_line": 159,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/api/routes/users.py#L146-L159"
+    },
+    "E8": {
+     "path": "frontend/src/components/Admin/EditUser.tsx",
+     "start_line": 109,
+     "end_line": 152,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/components/Admin/EditUser.tsx#L109-L152"
+    }
+   },
+   "commit": "7578e890e346fad139e34ce8900fd6b72ef7ccb1",
+   "usage": {
+    "input_tokens": 2681,
+    "output_tokens": 133
+   }
+  },
+  {
+   "id": "u06",
+   "question": "What validation applies to the data sent when signing up through the API?",
+   "gold": [
+    {
+     "path": "backend/app/models.py",
+     "start": 25,
+     "end": 28,
+     "what": "UserRegister"
+    },
+    {
+     "path": "backend/app/api/routes/users.py",
+     "start": 146,
+     "end": 159,
+     "what": "register_user"
+    }
+   ],
+   "seconds": 1.0905775520000134,
+   "answered": false,
+   "claims": [],
+   "rejected_claims": 0,
+   "missing": "The provided evidence does not contain the definition of formSchema or backend validation logic for sign up, so the exact validation rules applied to the data sent when signing up through the API cannot be determined.",
+   "sources": {
+    "E1": {
+     "path": "frontend/src/routes/signup.tsx",
+     "start_line": 60,
+     "end_line": 112,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/routes/signup.tsx#L60-L112"
+    },
+    "E2": {
+     "path": "frontend/src/client/types.gen.ts",
+     "start_line": 594,
+     "end_line": 599,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/client/types.gen.ts#L594-L599"
+    },
+    "E3": {
+     "path": "frontend/src/routes/signup.tsx",
+     "start_line": 40,
+     "end_line": 40,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/routes/signup.tsx#L40-L40"
+    },
+    "E4": {
+     "path": "frontend/src/client/types.gen.ts",
+     "start_line": 587,
+     "end_line": 592,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/client/types.gen.ts#L587-L592"
+    },
+    "E5": {
+     "path": "frontend/src/client/sdk.gen.ts",
+     "start_line": 201,
+     "end_line": 211,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/client/sdk.gen.ts#L201-L211"
+    },
+    "E6": {
+     "path": "frontend/src/routes/signup.tsx",
+     "start_line": 113,
+     "end_line": 158,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/routes/signup.tsx#L113-L158"
+    },
+    "E7": {
+     "path": "frontend/src/client/types.gen.ts",
+     "start_line": 612,
+     "end_line": 617,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/client/types.gen.ts#L612-L617"
+    },
+    "E8": {
+     "path": "frontend/src/client/client/utils.gen.ts",
+     "start_line": 64,
+     "end_line": 84,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/client/client/utils.gen.ts#L64-L84"
+    }
+   },
+   "commit": "7578e890e346fad139e34ce8900fd6b72ef7ccb1",
+   "usage": {
+    "input_tokens": 1637,
+    "output_tokens": 61
+   }
+  },
+  {
+   "id": "u07",
+   "question": "Is there an endpoint that creates users without authentication, and when is it available?",
+   "gold": [
+    {
+     "path": "backend/app/api/routes/private.py",
+     "start": 23,
+     "end": 38,
+     "what": "create_user"
+    },
+    {
+     "path": "backend/app/api/main.py",
+     "start": 13,
+     "end": 14,
+     "what": "lines 13-14"
+    }
+   ],
+   "seconds": 0.8327742389999457,
+   "answered": true,
+   "claims": [
+    {
+     "text": "There is a register user endpoint at /signup that allows creating a new user without being logged in.",
+     "status": "confirmed",
+     "evidence": [
+      "E1",
+      "E2"
+     ],
+     "how_to_check": null
+    }
+   ],
+   "rejected_claims": 0,
+   "missing": "",
+   "sources": {
+    "E1": {
+     "path": "frontend/src/client/sdk.gen.ts",
+     "start_line": 195,
+     "end_line": 200,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/client/sdk.gen.ts#L195-L200"
+    },
+    "E2": {
+     "path": "backend/app/api/routes/users.py",
+     "start_line": 146,
+     "end_line": 159,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/api/routes/users.py#L146-L159"
+    },
+    "E3": {
+     "path": "frontend/src/client/sdk.gen.ts",
+     "start_line": 119,
+     "end_line": 130,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/client/sdk.gen.ts#L119-L130"
+    },
+    "E4": {
+     "path": "backend/app/api/routes/private.py",
+     "start_line": 23,
+     "end_line": 38,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/api/routes/private.py#L23-L38"
+    },
+    "E5": {
+     "path": "backend/app/core/security.py",
+     "start_line": 22,
+     "end_line": 26,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/core/security.py#L22-L26"
+    },
+    "E6": {
+     "path": "frontend/src/client/sdk.gen.ts",
+     "start_line": 373,
+     "end_line": 383,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/client/sdk.gen.ts#L373-L383"
+    },
+    "E7": {
+     "path": "backend/app/crud.py",
+     "start_line": 10,
+     "end_line": 17,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/crud.py#L10-L17"
+    },
+    "E8": {
+     "path": "backend/app/api/routes/users.py",
+     "start_line": 54,
+     "end_line": 78,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/api/routes/users.py#L54-L78"
+    }
+   },
+   "commit": "7578e890e346fad139e34ce8900fd6b72ef7ccb1",
+   "usage": {
+    "input_tokens": 1549,
+    "output_tokens": 86
+   }
+  },
+  {
+   "id": "u08",
+   "question": "How can an admin check that email delivery works?",
+   "gold": [
+    {
+     "path": "backend/app/api/routes/utils.py",
+     "start": 11,
+     "end": 26,
+     "what": "test_email"
+    }
+   ],
+   "seconds": 0.9569926140000007,
+   "answered": true,
+   "claims": [
+    {
+     "text": "An active superuser can check email delivery by making a POST request to the /test-email/ endpoint with an email address.",
+     "status": "confirmed",
+     "evidence": [
+      "E1",
+      "E4"
+     ],
+     "how_to_check": null
+    }
+   ],
+   "rejected_claims": 0,
+   "missing": "",
+   "sources": {
+    "E1": {
+     "path": "backend/app/api/routes/utils.py",
+     "start_line": 11,
+     "end_line": 26,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/api/routes/utils.py#L11-L26"
+    },
+    "E2": {
+     "path": "backend/app/core/config.py",
+     "start_line": 59,
+     "end_line": 62,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/core/config.py#L59-L62"
+    },
+    "E3": {
+     "path": "backend/app/utils.py",
+     "start_line": 34,
+     "end_line": 57,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/utils.py#L34-L57"
+    },
+    "E4": {
+     "path": "backend/app/api/routes/utils.py",
+     "start_line": 1,
+     "end_line": 10,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/api/routes/utils.py#L1-L10"
+    },
+    "E5": {
+     "path": "backend/app/crud.py",
+     "start_line": 45,
+     "end_line": 60,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/crud.py#L45-L60"
+    },
+    "E6": {
+     "path": "backend/app/crud.py",
+     "start_line": 34,
+     "end_line": 37,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/crud.py#L34-L37"
+    },
+    "E7": {
+     "path": "backend/app/api/routes/login.py",
+     "start_line": 53,
+     "end_line": 74,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/api/routes/login.py#L53-L74"
+    }
+   },
+   "commit": "7578e890e346fad139e34ce8900fd6b72ef7ccb1",
+   "usage": {
+    "input_tokens": 1515,
+    "output_tokens": 92
+   }
+  },
+  {
+   "id": "u09",
+   "question": "Which endpoint reports that the backend is alive?",
+   "gold": [
+    {
+     "path": "backend/app/api/routes/utils.py",
+     "start": 29,
+     "end": 31,
+     "what": "health_check"
+    }
+   ],
+   "seconds": 1.0459493600000087,
+   "answered": true,
+   "claims": [
+    {
+     "text": "The endpoint path that reports the backend is alive is /health-check/.",
+     "status": "confirmed",
+     "evidence": [
+      "E2"
+     ],
+     "how_to_check": null
+    }
+   ],
+   "rejected_claims": 0,
+   "missing": "",
+   "sources": {
+    "E1": {
+     "path": "frontend/src/client/sdk.gen.ts",
+     "start_line": 274,
+     "end_line": 277,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/client/sdk.gen.ts#L274-L277"
+    },
+    "E2": {
+     "path": "backend/app/api/routes/utils.py",
+     "start_line": 29,
+     "end_line": 31,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/api/routes/utils.py#L29-L31"
+    },
+    "E3": {
+     "path": "backend/app/main.py",
+     "start_line": 16,
+     "end_line": 36,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/main.py#L16-L36"
+    },
+    "E4": {
+     "path": "frontend/src/client/core/serverSentEvents.gen.ts",
+     "start_line": 50,
+     "end_line": 65,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/client/core/serverSentEvents.gen.ts#L50-L65"
+    },
+    "E5": {
+     "path": "frontend/src/client/sdk.gen.ts",
+     "start_line": 145,
+     "end_line": 150,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/client/sdk.gen.ts#L145-L150"
+    },
+    "E6": {
+     "path": "frontend/src/client/core/serverSentEvents.gen.ts",
+     "start_line": 228,
+     "end_line": 242,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/client/core/serverSentEvents.gen.ts#L228-L242"
+    },
+    "E7": {
+     "path": "frontend/src/client/sdk.gen.ts",
+     "start_line": 159,
+     "end_line": 164,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/client/sdk.gen.ts#L159-L164"
+    },
+    "E8": {
+     "path": "frontend/src/client/index.ts",
+     "start_line": 1,
+     "end_line": 3,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/client/index.ts#L1-L3"
+    }
+   },
+   "commit": "7578e890e346fad139e34ce8900fd6b72ef7ccb1",
+   "usage": {
+    "input_tokens": 1128,
+    "output_tokens": 76
+   }
+  },
+  {
+   "id": "u10",
+   "question": "Where are the API routers combined?",
+   "gold": [
+    {
+     "path": "backend/app/api/main.py",
+     "start": 6,
+     "end": 14,
+     "what": "lines 6-14"
+    }
+   ],
+   "seconds": 1.2128651880000234,
+   "answered": true,
+   "claims": [
+    {
+     "text": "The API routers for login, users, utils, items, and conditionally private are combined into a single api_router in backend/app/api/main.py.",
+     "status": "confirmed",
+     "evidence": [
+      "E1"
+     ],
+     "how_to_check": null
+    }
+   ],
+   "rejected_claims": 0,
+   "missing": "",
+   "sources": {
+    "E1": {
+     "path": "backend/app/api/main.py",
+     "start_line": 1,
+     "end_line": 14,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/api/main.py#L1-L14"
+    },
+    "E2": {
+     "path": "backend/app/main.py",
+     "start_line": 1,
+     "end_line": 13,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/main.py#L1-L13"
+    },
+    "E3": {
+     "path": "frontend/src/routes/_layout.tsx",
+     "start_line": 1,
+     "end_line": 22,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/routes/_layout.tsx#L1-L22"
+    },
+    "E4": {
+     "path": "frontend/src/routes/__root.tsx",
+     "start_line": 1,
+     "end_line": 18,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/routes/__root.tsx#L1-L18"
+    },
+    "E5": {
+     "path": "backend/app/main.py",
+     "start_line": 16,
+     "end_line": 36,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/main.py#L16-L36"
+    },
+    "E6": {
+     "path": "frontend/src/routes/_layout/index.tsx",
+     "start_line": 1,
+     "end_line": 15,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/routes/_layout/index.tsx#L1-L15"
+    },
+    "E7": {
+     "path": "frontend/src/routes/_layout/admin.tsx",
+     "start_line": 1,
+     "end_line": 11,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/routes/_layout/admin.tsx#L1-L11"
+    },
+    "E8": {
+     "path": "backend/app/api/routes/utils.py",
+     "start_line": 1,
+     "end_line": 10,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/api/routes/utils.py#L1-L10"
+    }
+   },
+   "commit": "7578e890e346fad139e34ce8900fd6b72ef7ccb1",
+   "usage": {
+    "input_tokens": 1599,
+    "output_tokens": 94
+   }
+  },
+  {
+   "id": "u11",
+   "question": "Under what condition is Sentry error tracking enabled?",
+   "gold": [
+    {
+     "path": "backend/app/main.py",
+     "start": 18,
+     "end": 19,
+     "what": "lines 18-19"
+    }
+   ],
+   "seconds": 0.8690026530000523,
+   "answered": true,
+   "claims": [
+    {
+     "text": "Sentry error tracking and initialization is enabled when settings.SENTRY_DSN is present and settings.FASTAPI_ENV is not equal to \"development\".",
+     "status": "confirmed",
+     "evidence": [
+      "E1"
+     ],
+     "how_to_check": null
+    }
+   ],
+   "rejected_claims": 0,
+   "missing": "",
+   "sources": {
+    "E1": {
+     "path": "backend/app/main.py",
+     "start_line": 16,
+     "end_line": 36,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/main.py#L16-L36"
+    },
+    "E2": {
+     "path": "backend/app/main.py",
+     "start_line": 1,
+     "end_line": 13,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/main.py#L1-L13"
+    },
+    "E3": {
+     "path": "frontend/src/client/core/serverSentEvents.gen.ts",
+     "start_line": 5,
+     "end_line": 49,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/client/core/serverSentEvents.gen.ts#L5-L49"
+    },
+    "E4": {
+     "path": "backend/app/core/config.py",
+     "start_line": 1,
+     "end_line": 32,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/core/config.py#L1-L32"
+    },
+    "E5": {
+     "path": "frontend/src/client/types.gen.ts",
+     "start_line": 800,
+     "end_line": 805,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/client/types.gen.ts#L800-L805"
+    },
+    "E6": {
+     "path": "frontend/src/client/types.gen.ts",
+     "start_line": 885,
+     "end_line": 890,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/client/types.gen.ts#L885-L890"
+    },
+    "E7": {
+     "path": "frontend/src/main.tsx",
+     "start_line": 22,
+     "end_line": 30,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/main.tsx#L22-L30"
+    },
+    "E8": {
+     "path": "backend/app/alembic/env.py",
+     "start_line": 81,
+     "end_line": 86,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/alembic/env.py#L81-L86"
+    }
+   },
+   "commit": "7578e890e346fad139e34ce8900fd6b72ef7ccb1",
+   "usage": {
+    "input_tokens": 1683,
+    "output_tokens": 93
+   }
+  },
+  {
+   "id": "u12",
+   "question": "How are the OpenAPI operation IDs generated?",
+   "gold": [
+    {
+     "path": "backend/app/main.py",
+     "start": 14,
+     "end": 15,
+     "what": "custom_generate_unique_id"
+    }
+   ],
+   "seconds": 0.6654499050000595,
+   "answered": false,
+   "claims": [],
+   "rejected_claims": 0,
+   "missing": "The provided evidence files only indicate that the client files are auto-generated by '@hey-api/openapi-ts', but they do not contain any information on how the OpenAPI operation IDs are actually generated.",
+   "sources": {
+    "E1": {
+     "path": "frontend/src/client/core/params.gen.ts",
+     "start_line": 1,
+     "end_line": 2,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/client/core/params.gen.ts#L1-L2"
+    },
+    "E2": {
+     "path": "frontend/src/client/client/index.ts",
+     "start_line": 1,
+     "end_line": 23,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/client/client/index.ts#L1-L23"
+    },
+    "E3": {
+     "path": "frontend/src/client/client/utils.gen.ts",
+     "start_line": 1,
+     "end_line": 12,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/client/client/utils.gen.ts#L1-L12"
+    },
+    "E4": {
+     "path": "frontend/src/client/core/pathSerializer.gen.ts",
+     "start_line": 1,
+     "end_line": 2,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/client/core/pathSerializer.gen.ts#L1-L2"
+    },
+    "E5": {
+     "path": "frontend/src/client/index.ts",
+     "start_line": 1,
+     "end_line": 3,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/client/index.ts#L1-L3"
+    },
+    "E6": {
+     "path": "frontend/src/client/core/auth.gen.ts",
+     "start_line": 1,
+     "end_line": 2,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/client/core/auth.gen.ts#L1-L2"
+    },
+    "E7": {
+     "path": "frontend/src/client/client/types.gen.ts",
+     "start_line": 1,
+     "end_line": 18,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/client/client/types.gen.ts#L1-L18"
+    },
+    "E8": {
+     "path": "frontend/src/client/core/serverSentEvents.gen.ts",
+     "start_line": 1,
+     "end_line": 4,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/client/core/serverSentEvents.gen.ts#L1-L4"
+    }
+   },
+   "commit": "7578e890e346fad139e34ce8900fd6b72ef7ccb1",
+   "usage": {
+    "input_tokens": 1115,
+    "output_tokens": 63
+   }
+  },
+  {
+   "id": "u13",
+   "question": "Which script creates the initial data?",
+   "gold": [
+    {
+     "path": "backend/app/initial_data.py",
+     "start": 11,
+     "end": 13,
+     "what": "init"
+    },
+    {
+     "path": "backend/app/initial_data.py",
+     "start": 16,
+     "end": 19,
+     "what": "main"
+    }
+   ],
+   "seconds": 1.359369149000031,
+   "answered": true,
+   "claims": [
+    {
+     "text": "The script backend/app/initial_data.py creates the initial data by calling the init function which invokes init_db.",
+     "status": "confirmed",
+     "evidence": [
+      "E1",
+      "E2",
+      "E3"
+     ],
+     "how_to_check": null
+    }
+   ],
+   "rejected_claims": 0,
+   "missing": "",
+   "sources": {
+    "E1": {
+     "path": "backend/app/initial_data.py",
+     "start_line": 16,
+     "end_line": 19,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/initial_data.py#L16-L19"
+    },
+    "E2": {
+     "path": "backend/app/initial_data.py",
+     "start_line": 11,
+     "end_line": 13,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/initial_data.py#L11-L13"
+    },
+    "E3": {
+     "path": "backend/app/initial_data.py",
+     "start_line": 20,
+     "end_line": 23,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/initial_data.py#L20-L23"
+    },
+    "E4": {
+     "path": "backend/app/initial_data.py",
+     "start_line": 1,
+     "end_line": 10,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/initial_data.py#L1-L10"
+    },
+    "E5": {
+     "path": "scripts/prepare_release.py",
+     "start_line": 172,
+     "end_line": 175,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/scripts/prepare_release.py#L172-L175"
+    },
+    "E6": {
+     "path": "backend/app/core/db.py",
+     "start_line": 15,
+     "end_line": 33,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/core/db.py#L15-L33"
+    },
+    "E7": {
+     "path": "frontend/src/client/client/utils.gen.ts",
+     "start_line": 13,
+     "end_line": 58,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/client/client/utils.gen.ts#L13-L58"
+    },
+    "E8": {
+     "path": "backend/app/core/db.py",
+     "start_line": 1,
+     "end_line": 14,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/core/db.py#L1-L14"
+    }
+   },
+   "commit": "7578e890e346fad139e34ce8900fd6b72ef7ccb1",
+   "usage": {
+    "input_tokens": 1358,
+    "output_tokens": 98
+   }
+  },
+  {
+   "id": "u14",
+   "question": "How are database sessions provided to request handlers?",
+   "gold": [
+    {
+     "path": "backend/app/api/deps.py",
+     "start": 21,
+     "end": 23,
+     "what": "get_db"
+    },
+    {
+     "path": "backend/app/api/deps.py",
+     "start": 26,
+     "end": 26,
+     "what": "lines 26-26"
+    }
+   ],
+   "seconds": 0.8143233499999951,
+   "answered": true,
+   "claims": [
+    {
+     "text": "Database sessions are provided via a FastAPI dependency called SessionDep, which uses the get_db generator function with Depends.",
+     "status": "confirmed",
+     "evidence": [
+      "E1",
+      "E2"
+     ],
+     "how_to_check": null
+    }
+   ],
+   "rejected_claims": 0,
+   "missing": "",
+   "sources": {
+    "E1": {
+     "path": "backend/app/api/deps.py",
+     "start_line": 24,
+     "end_line": 29,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/api/deps.py#L24-L29"
+    },
+    "E2": {
+     "path": "backend/app/api/deps.py",
+     "start_line": 21,
+     "end_line": 23,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/api/deps.py#L21-L23"
+    },
+    "E3": {
+     "path": "backend/app/core/db.py",
+     "start_line": 15,
+     "end_line": 33,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/core/db.py#L15-L33"
+    },
+    "E4": {
+     "path": "backend/app/initial_data.py",
+     "start_line": 1,
+     "end_line": 10,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/initial_data.py#L1-L10"
+    },
+    "E5": {
+     "path": "backend/app/models.py",
+     "start_line": 10,
+     "end_line": 53,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/models.py#L10-L53"
+    },
+    "E6": {
+     "path": "backend/app/core/db.py",
+     "start_line": 1,
+     "end_line": 14,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/core/db.py#L1-L14"
+    },
+    "E7": {
+     "path": "backend/app/initial_data.py",
+     "start_line": 11,
+     "end_line": 13,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/initial_data.py#L11-L13"
+    },
+    "E8": {
+     "path": "frontend/src/client/core/serverSentEvents.gen.ts",
+     "start_line": 5,
+     "end_line": 49,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/client/core/serverSentEvents.gen.ts#L5-L49"
+    }
+   },
+   "commit": "7578e890e346fad139e34ce8900fd6b72ef7ccb1",
+   "usage": {
+    "input_tokens": 1903,
+    "output_tokens": 89
+   }
+  },
+  {
+   "id": "u15",
+   "question": "What happens if a logged-in user opens the login page?",
+   "gold": [
+    {
+     "path": "frontend/src/routes/login.tsx",
+     "start": 37,
+     "end": 43,
+     "what": "lines 37-43"
+    }
+   ],
+   "seconds": 1.2417005170000266,
+   "answered": true,
+   "claims": [
+    {
+     "text": "When a logged-in user attempts to access the login route, the beforeLoad function checks if they are logged in and redirects them to the root path (\"/\").",
+     "status": "confirmed",
+     "evidence": [
+      "E3"
+     ],
+     "how_to_check": "Inspect frontend/src/routes/login.tsx where beforeLoad checks isLoggedIn() and throws a redirect to \"/\"."
+    }
+   ],
+   "rejected_claims": 0,
+   "missing": "",
+   "sources": {
+    "E1": {
+     "path": "frontend/src/components/Admin/UserActionsMenu.tsx",
+     "start_line": 19,
+     "end_line": 40,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/components/Admin/UserActionsMenu.tsx#L19-L40"
+    },
+    "E2": {
+     "path": "frontend/src/routes/login.tsx",
+     "start_line": 53,
+     "end_line": 105,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/routes/login.tsx#L53-L105"
+    },
+    "E3": {
+     "path": "frontend/src/routes/login.tsx",
+     "start_line": 34,
+     "end_line": 52,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/routes/login.tsx#L34-L52"
+    },
+    "E4": {
+     "path": "frontend/src/components/Sidebar/User.tsx",
+     "start_line": 87,
+     "end_line": 97,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/components/Sidebar/User.tsx#L87-L97"
+    },
+    "E5": {
+     "path": "frontend/src/routes/login.tsx",
+     "start_line": 106,
+     "end_line": 142,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/routes/login.tsx#L106-L142"
+    },
+    "E6": {
+     "path": "backend/app/api/routes/login.py",
+     "start_line": 23,
+     "end_line": 42,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/api/routes/login.py#L23-L42"
+    },
+    "E7": {
+     "path": "backend/app/api/routes/users.py",
+     "start_line": 146,
+     "end_line": 159,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/api/routes/users.py#L146-L159"
+    },
+    "E8": {
+     "path": "frontend/src/routes/signup.tsx",
+     "start_line": 159,
+     "end_line": 187,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/routes/signup.tsx#L159-L187"
+    }
+   },
+   "commit": "7578e890e346fad139e34ce8900fd6b72ef7ccb1",
+   "usage": {
+    "input_tokens": 2095,
+    "output_tokens": 129
+   }
+  },
+  {
+   "id": "u16",
+   "question": "How does the signup form check that the two passwords match?",
+   "gold": [
+    {
+     "path": "frontend/src/routes/signup.tsx",
+     "start": 35,
+     "end": 38,
+     "what": "lines 35-38"
+    },
+    {
+     "path": "frontend/src/routes/signup.tsx",
+     "start": 63,
+     "end": 63,
+     "what": "line 63"
+    }
+   ],
+   "seconds": 1.051317207000011,
+   "answered": false,
+   "claims": [],
+   "rejected_claims": 0,
+   "missing": "The provided code snippets do not include the definition of `formSchema` for the signup form (`frontend/src/routes/signup.tsx`), so the exact validation logic checking that the two passwords match in the signup form cannot be seen.",
+   "sources": {
+    "E1": {
+     "path": "backend/app/core/security.py",
+     "start_line": 29,
+     "end_line": 32,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/core/security.py#L29-L32"
+    },
+    "E2": {
+     "path": "frontend/src/routes/signup.tsx",
+     "start_line": 60,
+     "end_line": 112,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/routes/signup.tsx#L60-L112"
+    },
+    "E3": {
+     "path": "frontend/src/routes/signup.tsx",
+     "start_line": 113,
+     "end_line": 158,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/routes/signup.tsx#L113-L158"
+    },
+    "E4": {
+     "path": "frontend/src/routes/signup.tsx",
+     "start_line": 159,
+     "end_line": 187,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/routes/signup.tsx#L159-L187"
+    },
+    "E5": {
+     "path": "backend/app/api/routes/users.py",
+     "start_line": 103,
+     "end_line": 121,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/api/routes/users.py#L103-L121"
+    },
+    "E6": {
+     "path": "frontend/src/components/UserSettings/ChangePassword.tsx",
+     "start_line": 1,
+     "end_line": 38,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/components/UserSettings/ChangePassword.tsx#L1-L38"
+    },
+    "E7": {
+     "path": "frontend/src/routes/reset-password.tsx",
+     "start_line": 1,
+     "end_line": 46,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/routes/reset-password.tsx#L1-L46"
+    },
+    "E8": {
+     "path": "frontend/src/routes/reset-password.tsx",
+     "start_line": 119,
+     "end_line": 166,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/routes/reset-password.tsx#L119-L166"
+    }
+   },
+   "commit": "7578e890e346fad139e34ce8900fd6b72ef7ccb1",
+   "usage": {
+    "input_tokens": 2756,
+    "output_tokens": 70
+   }
+  },
+  {
+   "id": "u17",
+   "question": "What password rules does the login form enforce before submitting?",
+   "gold": [
+    {
+     "path": "frontend/src/routes/login.tsx",
+     "start": 27,
+     "end": 30,
+     "what": "lines 27-30"
+    }
+   ],
+   "seconds": 0.8183212190000404,
+   "answered": false,
+   "claims": [],
+   "rejected_claims": 0,
+   "missing": "The provided evidence contains the UI code for the login form (frontend/src/routes/login.tsx) but does not show the form validation schema or any specific password rules enforced before submission.",
+   "sources": {
+    "E1": {
+     "path": "frontend/src/routes/signup.tsx",
+     "start_line": 159,
+     "end_line": 187,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/routes/signup.tsx#L159-L187"
+    },
+    "E2": {
+     "path": "backend/app/core/config.py",
+     "start_line": 79,
+     "end_line": 88,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/core/config.py#L79-L88"
+    },
+    "E3": {
+     "path": "frontend/src/routes/signup.tsx",
+     "start_line": 113,
+     "end_line": 158,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/routes/signup.tsx#L113-L158"
+    },
+    "E4": {
+     "path": "frontend/src/routes/reset-password.tsx",
+     "start_line": 119,
+     "end_line": 166,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/routes/reset-password.tsx#L119-L166"
+    },
+    "E5": {
+     "path": "frontend/src/components/Admin/AddUser.tsx",
+     "start_line": 151,
+     "end_line": 194,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/components/Admin/AddUser.tsx#L151-L194"
+    },
+    "E6": {
+     "path": "frontend/src/routes/login.tsx",
+     "start_line": 106,
+     "end_line": 142,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/routes/login.tsx#L106-L142"
+    },
+    "E7": {
+     "path": "backend/app/api/routes/users.py",
+     "start_line": 103,
+     "end_line": 121,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/api/routes/users.py#L103-L121"
+    },
+    "E8": {
+     "path": "frontend/src/components/Admin/EditUser.tsx",
+     "start_line": 153,
+     "end_line": 196,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/components/Admin/EditUser.tsx#L153-L196"
+    }
+   },
+   "commit": "7578e890e346fad139e34ce8900fd6b72ef7ccb1",
+   "usage": {
+    "input_tokens": 2450,
+    "output_tokens": 61
+   }
+  },
+  {
+   "id": "u18",
+   "question": "How is the user's password protected when an admin creates an account?",
+   "gold": [
+    {
+     "path": "backend/app/crud.py",
+     "start": 10,
+     "end": 17,
+     "what": "create_user"
+    }
+   ],
+   "seconds": 0.9162414649999846,
+   "answered": true,
+   "claims": [
+    {
+     "text": "When an admin creates an account via the users endpoint, crud.create_user is called with the user creation data.",
+     "status": "confirmed",
+     "evidence": [
+      "E4"
+     ],
+     "how_to_check": null
+    },
+    {
+     "text": "crud.create_user protects the user's password by hashing it using get_password_hash before storing it in the database as hashed_password.",
+     "status": "confirmed",
+     "evidence": [
+      "E1"
+     ],
+     "how_to_check": null
+    }
+   ],
+   "rejected_claims": 0,
+   "missing": "",
+   "sources": {
+    "E1": {
+     "path": "backend/app/crud.py",
+     "start_line": 10,
+     "end_line": 17,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/crud.py#L10-L17"
+    },
+    "E2": {
+     "path": "backend/app/api/routes/users.py",
+     "start_line": 146,
+     "end_line": 159,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/api/routes/users.py#L146-L159"
+    },
+    "E3": {
+     "path": "backend/app/api/routes/private.py",
+     "start_line": 23,
+     "end_line": 38,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/api/routes/private.py#L23-L38"
+    },
+    "E4": {
+     "path": "backend/app/api/routes/users.py",
+     "start_line": 54,
+     "end_line": 78,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/api/routes/users.py#L54-L78"
+    },
+    "E5": {
+     "path": "backend/app/crud.py",
+     "start_line": 45,
+     "end_line": 60,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/crud.py#L45-L60"
+    },
+    "E6": {
+     "path": "backend/app/core/config.py",
+     "start_line": 79,
+     "end_line": 88,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/core/config.py#L79-L88"
+    },
+    "E7": {
+     "path": "backend/app/models.py",
+     "start_line": 10,
+     "end_line": 53,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/models.py#L10-L53"
+    }
+   },
+   "commit": "7578e890e346fad139e34ce8900fd6b72ef7ccb1",
+   "usage": {
+    "input_tokens": 1958,
+    "output_tokens": 150
+   }
+  },
+  {
+   "id": "u19",
+   "question": "How are accounts locked after repeated failed logins?",
+   "gold": [],
+   "seconds": 1.1599914820001231,
+   "answered": false,
+   "claims": [],
+   "rejected_claims": 0,
+   "missing": "The provided evidence contains password recovery and reset routes, but does not contain code related to login authentication, failed login tracking, or account locking mechanisms.",
+   "sources": {
+    "E1": {
+     "path": "frontend/src/client/sdk.gen.ts",
+     "start_line": 59,
+     "end_line": 65,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/client/sdk.gen.ts#L59-L65"
+    },
+    "E2": {
+     "path": "frontend/src/routes/recover-password.tsx",
+     "start_line": 103,
+     "end_line": 130,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/routes/recover-password.tsx#L103-L130"
+    },
+    "E3": {
+     "path": "frontend/src/client/sdk.gen.ts",
+     "start_line": 72,
+     "end_line": 82,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/client/sdk.gen.ts#L72-L82"
+    },
+    "E4": {
+     "path": "frontend/src/routes/recover-password.tsx",
+     "start_line": 51,
+     "end_line": 102,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/routes/recover-password.tsx#L51-L102"
+    },
+    "E5": {
+     "path": "frontend/src/client/sdk.gen.ts",
+     "start_line": 89,
+     "end_line": 96,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/client/sdk.gen.ts#L89-L96"
+    },
+    "E6": {
+     "path": "frontend/src/routes/login.tsx",
+     "start_line": 106,
+     "end_line": 142,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/routes/login.tsx#L106-L142"
+    },
+    "E7": {
+     "path": "backend/app/api/routes/login.py",
+     "start_line": 53,
+     "end_line": 74,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/api/routes/login.py#L53-L74"
+    },
+    "E8": {
+     "path": "backend/app/api/routes/login.py",
+     "start_line": 77,
+     "end_line": 97,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/api/routes/login.py#L77-L97"
+    }
+   },
+   "commit": "7578e890e346fad139e34ce8900fd6b72ef7ccb1",
+   "usage": {
+    "input_tokens": 2143,
+    "output_tokens": 51
+   }
+  },
+  {
+   "id": "u20",
+   "question": "How are user profile pictures uploaded and stored?",
+   "gold": [],
+   "seconds": 1.1125662500001,
+   "answered": false,
+   "claims": [],
+   "rejected_claims": 0,
+   "missing": "The provided evidence does not contain any information about uploading or storing user profile pictures.",
+   "sources": {
+    "E1": {
+     "path": "backend/app/api/routes/users.py",
+     "start_line": 32,
+     "end_line": 51,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/api/routes/users.py#L32-L51"
+    },
+    "E2": {
+     "path": "frontend/src/routes/_layout/admin.tsx",
+     "start_line": 39,
+     "end_line": 49,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/routes/_layout/admin.tsx#L39-L49"
+    },
+    "E3": {
+     "path": "backend/app/models.py",
+     "start_line": 54,
+     "end_line": 108,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/models.py#L54-L108"
+    },
+    "E4": {
+     "path": "backend/app/api/routes/items.py",
+     "start_line": 61,
+     "end_line": 72,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/api/routes/items.py#L61-L72"
+    },
+    "E5": {
+     "path": "backend/app/api/routes/users.py",
+     "start_line": 81,
+     "end_line": 100,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/api/routes/users.py#L81-L100"
+    },
+    "E6": {
+     "path": "frontend/src/client/types.gen.ts",
+     "start_line": 218,
+     "end_line": 243,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/frontend/src/client/types.gen.ts#L218-L243"
+    },
+    "E7": {
+     "path": "backend/app/models.py",
+     "start_line": 10,
+     "end_line": 53,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/models.py#L10-L53"
+    },
+    "E8": {
+     "path": "backend/app/api/routes/users.py",
+     "start_line": 124,
+     "end_line": 129,
+     "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/backend/app/api/routes/users.py#L124-L129"
+    }
+   },
+   "commit": "7578e890e346fad139e34ce8900fd6b72ef7ccb1",
+   "usage": {
+    "input_tokens": 2358,
+    "output_tokens": 38
+   }
+  }
+ ]
+}
