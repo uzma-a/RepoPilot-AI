@@ -1,0 +1,295 @@
+{
+ "version": "test-2",
+ "repository": "https://github.com/fastapi/full-stack-fastapi-template",
+ "commit": "7578e890e346fad139e34ce8900fd6b72ef7ccb1",
+ "questions": [
+  {
+   "id": "u01",
+   "question": "Who can view a single item by its ID?",
+   "gold": [
+    {
+     "path": "backend/app/api/routes/items.py",
+     "start": 48,
+     "end": 58,
+     "what": "read_item"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "u02",
+   "question": "What fields can an admin change when updating another user, and what can reject the update?",
+   "gold": [
+    {
+     "path": "backend/app/api/routes/users.py",
+     "start": 182,
+     "end": 211,
+     "what": "update_user"
+    },
+    {
+     "path": "backend/app/models.py",
+     "start": 32,
+     "end": 37,
+     "what": "lines 32-37"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "u03",
+   "question": "Who can view another user's profile by ID?",
+   "gold": [
+    {
+     "path": "backend/app/api/routes/users.py",
+     "start": 162,
+     "end": 179,
+     "what": "read_user_by_id"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "u04",
+   "question": "How is the list of all users paginated and ordered?",
+   "gold": [
+    {
+     "path": "backend/app/api/routes/users.py",
+     "start": 32,
+     "end": 51,
+     "what": "read_users"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "u05",
+   "question": "Which fields is a user allowed to change on their own profile?",
+   "gold": [
+    {
+     "path": "backend/app/models.py",
+     "start": 40,
+     "end": 42,
+     "what": "UserUpdateMe"
+    },
+    {
+     "path": "backend/app/api/routes/users.py",
+     "start": 81,
+     "end": 100,
+     "what": "update_user_me"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "u06",
+   "question": "What validation applies to the data sent when signing up through the API?",
+   "gold": [
+    {
+     "path": "backend/app/models.py",
+     "start": 25,
+     "end": 28,
+     "what": "UserRegister"
+    },
+    {
+     "path": "backend/app/api/routes/users.py",
+     "start": 146,
+     "end": 159,
+     "what": "register_user"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "u07",
+   "question": "Is there an endpoint that creates users without authentication, and when is it available?",
+   "gold": [
+    {
+     "path": "backend/app/api/routes/private.py",
+     "start": 23,
+     "end": 38,
+     "what": "create_user"
+    },
+    {
+     "path": "backend/app/api/main.py",
+     "start": 13,
+     "end": 14,
+     "what": "lines 13-14"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "u08",
+   "question": "How can an admin check that email delivery works?",
+   "gold": [
+    {
+     "path": "backend/app/api/routes/utils.py",
+     "start": 11,
+     "end": 26,
+     "what": "test_email"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "u09",
+   "question": "Which endpoint reports that the backend is alive?",
+   "gold": [
+    {
+     "path": "backend/app/api/routes/utils.py",
+     "start": 29,
+     "end": 31,
+     "what": "health_check"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "u10",
+   "question": "Where are the API routers combined?",
+   "gold": [
+    {
+     "path": "backend/app/api/main.py",
+     "start": 6,
+     "end": 14,
+     "what": "lines 6-14"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "u11",
+   "question": "Under what condition is Sentry error tracking enabled?",
+   "gold": [
+    {
+     "path": "backend/app/main.py",
+     "start": 18,
+     "end": 19,
+     "what": "lines 18-19"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "u12",
+   "question": "How are the OpenAPI operation IDs generated?",
+   "gold": [
+    {
+     "path": "backend/app/main.py",
+     "start": 14,
+     "end": 15,
+     "what": "custom_generate_unique_id"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "u13",
+   "question": "Which script creates the initial data?",
+   "gold": [
+    {
+     "path": "backend/app/initial_data.py",
+     "start": 11,
+     "end": 13,
+     "what": "init"
+    },
+    {
+     "path": "backend/app/initial_data.py",
+     "start": 16,
+     "end": 19,
+     "what": "main"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "u14",
+   "question": "How are database sessions provided to request handlers?",
+   "gold": [
+    {
+     "path": "backend/app/api/deps.py",
+     "start": 21,
+     "end": 23,
+     "what": "get_db"
+    },
+    {
+     "path": "backend/app/api/deps.py",
+     "start": 26,
+     "end": 26,
+     "what": "lines 26-26"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "u15",
+   "question": "What happens if a logged-in user opens the login page?",
+   "gold": [
+    {
+     "path": "frontend/src/routes/login.tsx",
+     "start": 37,
+     "end": 43,
+     "what": "lines 37-43"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "u16",
+   "question": "How does the signup form check that the two passwords match?",
+   "gold": [
+    {
+     "path": "frontend/src/routes/signup.tsx",
+     "start": 35,
+     "end": 38,
+     "what": "lines 35-38"
+    },
+    {
+     "path": "frontend/src/routes/signup.tsx",
+     "start": 63,
+     "end": 63,
+     "what": "line 63"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "u17",
+   "question": "What password rules does the login form enforce before submitting?",
+   "gold": [
+    {
+     "path": "frontend/src/routes/login.tsx",
+     "start": 27,
+     "end": 30,
+     "what": "lines 27-30"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "u18",
+   "question": "How is the user's password protected when an admin creates an account?",
+   "gold": [
+    {
+     "path": "backend/app/crud.py",
+     "start": 10,
+     "end": 17,
+     "what": "create_user"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "u19",
+   "question": "How are accounts locked after repeated failed logins?",
+   "gold": [],
+   "verified": true
+  },
+  {
+   "id": "u20",
+   "question": "How are user profile pictures uploaded and stored?",
+   "gold": [],
+   "verified": true
+  }
+ ]
+}
